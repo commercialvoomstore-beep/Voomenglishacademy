@@ -1,0 +1,104 @@
+---
+// Espace administrateur : lecture des demandes enregistrées dans Supabase.
+// La sécurité repose sur Supabase (connexion + règles RLS) : sans compte administrateur, aucune donnée n'est lisible.
+import '../../styles/global.css';
+import { href, route, ui } from '../../i18n/ui';
+import { supabaseReady } from '../../config/site';
+
+const modes = ui.fr.modes;
+const types = [
+  { key: 'all', label: 'Toutes' },
+  { key: 'inscription', label: 'Inscriptions' },
+  { key: 'domicile', label: 'Cours à domicile' },
+  { key: 'entreprise', label: 'Entreprises' },
+  { key: 'contact', label: 'Messages' },
+  { key: 'test_niveau', label: 'Tests de niveau' },
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Espace administrateur | VEA</title>
+    <link rel="icon" type="image/png" sizes="32x32" href={href('favicon-32.png')} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class="admin">
+    <div class="container">
+      <header class="admin-bar">
+        <a class="logo" href={route('home', 'fr')}>
+          <img class="logo__mark" src={href('images/logo-vea-mark-112.webp')} width="80" height="33" alt="" />
+          <span class="logo__text"><b>Voom</b>english Admin</span>
+        </a>
+        <button class="btn btn--outline btn--sm" type="button" data-logout hidden>Déconnexion</button>
+      </header>
+
+      <main id="contenu" data-admin data-modes={JSON.stringify(modes)}>
+        {!supabaseReady && (
+          <div class="admin-login panel">
+            <h1 class="panel__title">Espace administrateur</h1>
+            <div class="panel__body">
+              <p class="note">Supabase n’est pas encore configuré. Suivez le guide <code>docs/SUPABASE.md</code> du dépôt, puis publiez le site à nouveau. En attendant, les demandes arrivent sur WhatsApp.</p>
+            </div>
+          </div>
+        )}
+
+        {supabaseReady && (
+          <>
+            <form class="admin-login panel" data-login novalidate>
+              <h1 class="panel__title">Connexion administrateur</h1>
+              <div class="panel__body">
+              <p class="form-intro">Connectez-vous avec le compte créé dans Supabase.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="a-email">E-mail</label>
+                  <input id="a-email" name="email" type="email" autocomplete="username" required />
+                </div>
+                <div class="field">
+                  <label for="a-password">Mot de passe</label>
+                  <input id="a-password" name="password" type="password" autocomplete="current-password" required />
+                </div>
+              </div>
+              <p class="form-summary" role="alert" data-login-error></p>
+              <button class="btn btn--navy btn--block" type="submit" style="margin-top:20px"><span>Se connecter</span></button>
+              </div>
+            </form>
+
+            <section data-dashboard hidden>
+              <h1>Demandes reçues</h1>
+              <div class="admin-tabs" role="toolbar" aria-label="Type de demande">
+                {types.map((t, i) => (
+                  <button type="button" data-tab={t.key} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label}<span class="count" data-count={t.key} title="Nouvelles demandes">0</span></button>
+                ))}
+              </div>
+              <div class="admin-tools">
+                <div class="field">
+                  <label class="sr-only" for="a-search">Rechercher</label>
+                  <input id="a-search" type="search" placeholder="Rechercher (nom, téléphone, formation…)" data-search />
+                </div>
+                <div class="field" style="flex:0 1 200px">
+                  <label class="sr-only" for="a-status">Statut</label>
+                  <select id="a-status" data-status-filter>
+                    <option value="">Tous les statuts</option>
+                    <option value="nouveau">Nouveau</option>
+                    <option value="en_cours">En cours</option>
+                    <option value="traite">Traité</option>
+                  </select>
+                </div>
+                <button class="btn btn--outline btn--sm" type="button" data-refresh>Actualiser</button>
+                <button class="btn btn--outline btn--sm" type="button" data-export>Exporter (CSV)</button>
+              </div>
+              <p class="form-summary" role="alert" data-error></p>
+              <div class="admin-list" data-list aria-live="polite"></div>
+            </section>
+          </>
+        )}
+      </main>
+    </div>
+    <script>
+      import '../../scripts/admin';
+    </script>
+  </body>
+</html>

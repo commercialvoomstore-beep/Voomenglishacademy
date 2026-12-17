@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { posts, postHref, readingMinutes } from '../data/blog';
+import { alternatesFor, formatDate, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const colors = ['red', 'blue', 'yellow', 'navy'];
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base
+  lang={lang}
+  title={fr ? 'Blog : conseils pour apprendre l’anglais' : 'Blog: tips for learning English'}
+  description={fr
+    ? 'Conseils pour progresser en anglais, vocabulaire, anglais au travail et préparation au TOEFL, à l’IELTS et au TOEIC : les articles de VEA, académie d’anglais à Abidjan.'
+    : 'Tips to improve your English, vocabulary, English at work and TOEFL, IELTS and TOEIC preparation: articles from VEA, English academy in Abidjan.'}
+  alternates={alternatesFor('blog')}
+  current="blog"
+>
+  <PageHero
+    lang={lang}
+    title={fr ? 'Le blog de VEA' : 'The VEA blog'}
+    lead={fr ? 'Conseils pratiques, vocabulaire, anglais au travail et examens : nos formateurs partagent leurs astuces pour vous faire progresser.' : 'Practical tips, vocabulary, English at work and exams: our trainers share their advice to help you improve.'}
+    crumbs={[{ label: tr.nav.blog }]}
+  />
+  <section class="programs" aria-labelledby="articles">
+    <div class="container">
+      <h2 class="sr-only" id="articles">{tr.cta.allPosts}</h2>
+      <div class="programs__grid programs__grid--2">
+        {sorted.map((p, i) => (
+          <article class={`program program--${colors[i % colors.length]}`}>
+            <p class="program__kicker">{p.category[lang]} · <time datetime={p.date}>{formatDate(p.date, lang)}</time> · {readingMinutes(p.body[lang])} {tr.labels.minutes}</p>
+            <h3 class="program__title"><a href={postHref(p, lang)}>{p.title[lang]}</a></h3>
+            <p>{p.description[lang]}</p>
+            <span class="link-more" aria-hidden="true">{tr.cta.readMore} <Icon name="play-circle" /></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

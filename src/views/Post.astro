@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { posts, postHref, readingMinutes, type Post } from '../data/blog';
+import { formatDate, href, route, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; post: Post }
+const { lang, post } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const others = posts.filter((p) => p.key !== post.key).slice(0, 2);
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title[lang],
+  description: post.description[lang],
+  datePublished: post.date,
+  dateModified: post.date,
+  inLanguage: lang,
+  mainEntityOfPage: new URL(postHref(post, lang), Astro.site).href,
+  image: new URL(href('og-image.jpg'), Astro.site).href,
+  author: { '@type': 'Organization', name: 'Voomenglish Academy' },
+  publisher: { '@type': 'Organization', name: 'Voomenglish Academy', logo: { '@type': 'ImageObject', url: new URL(href('images/logo-vea-480.png'), Astro.site).href } },
+};
+---
+<Base
+  lang={lang}
+  title={post.title[lang]}
+  description={post.description[lang]}
+  alternates={{ fr: postHref(post, 'fr'), en: postHref(post, 'en') }}
+  current="blog"
+  type="article"
+  jsonLd={[articleLd]}
+>
+  <PageHero
+    lang={lang}
+    title={post.title[lang]}
+    lead={post.description[lang]}
+    crumbs={[{ label: tr.nav.blog, href: route('blog', lang) }, { label: post.title[lang] }]}
+  >
+    <p class="post-meta">
+      {post.category[lang]} · {tr.labels.publishedOn} <time datetime={post.date}>{formatDate(post.date, lang)}</time> · {readingMinutes(post.body[lang])} {tr.labels.minutes}
+    </p>
+  </PageHero>
+
+  <article class="section">
+    <div class="container prose">
+      {post.body[lang].map((s) => (
+        <>
+          {s.h && <h2>{s.h}</h2>}
+          {s.p?.map((para) => <p>{para}</p>)}
+          {s.ul && <ul>{s.ul.map((li) => <li>{li}</li>)}</ul>}
+        </>
+      ))}
+      <div class="btn-row">
+        <a class="btn btn--red" href={route('test', lang)}>{tr.cta.freeTest}</a>
+        <a class="btn btn--outline" href={route('blog', lang)}>{tr.cta.backToBlog}</a>
+      </div>
+    </div>
+  </article>
+
+  <section class="programs" aria-labelledby="a-lire">
+    <div class="container">
+      <header class="section-head"><h2 class="section-title" id="a-lire">{fr ? 'À lire aussi' : 'Read next'}</h2></header>
+      <div class="programs__grid programs__grid--2">
+        {others.map((p, i) => (
+          <article class={`program program--${i === 0 ? 'blue' : 'yellow'}`}>
+            <p class="program__kicker">{p.category[lang]} · <time datetime={p.date}>{formatDate(p.date, lang)}</time></p>
+            <h3 class="program__title"><a href={postHref(p, lang)}>{p.title[lang]}</a></h3>
+            <p>{p.description[lang]}</p>
+            <span class="link-more" aria-hidden="true">{tr.cta.readMore} <Icon name="play-circle" /></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal
+    lang={lang}
+    title={fr ? 'Passez de la lecture à la pratique' : 'Move from reading to practice'}
+    text={fr ? 'Nos formateurs vous aident à appliquer ces conseils, en classe, à domicile ou en ligne.' : 'Our trainers help you apply these tips, in class, at home or online.'}
+  />
+</Base>

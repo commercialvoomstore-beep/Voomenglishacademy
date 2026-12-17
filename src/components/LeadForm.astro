@@ -1,0 +1,233 @@
+---
+import { formations, formationByKey } from '../data/formations';
+import { route, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+export type FormKind = 'inscription' | 'quick' | 'domicile' | 'entreprise' | 'contact' | 'test_niveau';
+
+interface Props {
+  lang: Lang;
+  kind: FormKind;
+  formation?: string; // clé de la formation présélectionnée
+  title?: string;
+  intro?: string;
+  id?: string;
+}
+
+const { lang, kind, formation, title, intro, id: prefix = `f-${kind}` } = Astro.props;
+const tr = t(lang);
+const f = tr.form;
+const id = (name: string) => `${prefix}-${name}`;
+const type = kind === 'quick' ? 'inscription' : kind;
+
+const communes = ['Cocody', 'Bingerville', 'Plateau', 'Marcory', 'Koumassi', 'Treichville', 'Adjamé', 'Yopougon', 'Abobo', 'Port-Bouët', 'Attécoubé', 'Anyama', 'Songon'];
+const selected = formation ? formationByKey(formation)?.title.fr : undefined;
+const hasModeChoice = ['inscription', 'quick', 'entreprise', 'test_niveau'].includes(kind);
+const modeChoices = kind === 'entreprise' ? (['sur_site', 'en_ligne'] as const) : (['presentiel', 'domicile', 'en_ligne'] as const);
+const hasDays = ['inscription', 'domicile', 'test_niveau'].includes(kind);
+const twoCols = kind !== 'quick';
+---
+<div class="panel lead-form" data-lead-wrap>
+  {title && <h3 class="panel__title" id={id('title')}>{title}</h3>}
+  <div class="panel__body">
+  <form
+    class="lead"
+    novalidate
+    data-lead-form
+    data-type={type}
+    data-lang={lang}
+    data-wa-intro={f.whatsappIntro[type]}
+    data-msg-required={f.required}
+    data-msg-email={f.invalidEmail}
+    data-msg-phone={f.invalidPhone}
+    data-msg-sending={f.sending}
+    aria-labelledby={title ? id('title') : undefined}
+  >
+    {intro && <p class="form-intro">{intro}</p>}
+    <p class="form-summary" role="alert" data-summary>{f.errorSummary}</p>
+
+    <div class:list={['form-grid', { 'cols-2': twoCols }]}>
+      <div class="field">
+        <label for={id('nom')}>{f.name}<span class="req" aria-hidden="true"> *</span></label>
+        <input id={id('nom')} name="nom" type="text" autocomplete="name" required maxlength="120" data-label={f.name} />
+        <span class="error" id={id('nom-err')}></span>
+      </div>
+
+      {kind === 'entreprise' && (
+        <div class="field">
+          <label for={id('entreprise')}>{f.company}<span class="req" aria-hidden="true"> *</span></label>
+          <input id={id('entreprise')} name="entreprise" type="text" autocomplete="organization" required maxlength="120" data-label={f.company} />
+          <span class="error" id={id('entreprise-err')}></span>
+        </div>
+      )}
+      {kind === 'entreprise' && (
+        <div class="field">
+          <label for={id('fonction')}>{f.jobTitle}</label>
+          <input id={id('fonction')} name="fonction" type="text" autocomplete="organization-title" maxlength="120" data-label={f.jobTitle} />
+        </div>
+      )}
+
+      <div class="field">
+        <label for={id('telephone')}>{f.phone}<span class="req" aria-hidden="true"> *</span></label>
+        <input id={id('telephone')} name="telephone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="+225 07 00 00 00 00" data-label={tr.labels.phone} />
+        <span class="error" id={id('telephone-err')}></span>
+      </div>
+
+      {kind !== 'quick' && (
+        <div class="field">
+          <label for={id('email')}>{kind === 'entreprise' ? f.email : f.emailOptional}{kind === 'entreprise' && <span class="req" aria-hidden="true"> *</span>}</label>
+          <input id={id('email')} name="email" type="email" autocomplete="email" maxlength="160" required={kind === 'entreprise'} data-label={f.email} />
+          <span class="error" id={id('email-err')}></span>
+        </div>
+      )}
+
+      {(kind === 'inscription' || kind === 'quick') && (
+        <div class="field">
+          <label for={id('formation')}>{f.course}<span class="req" aria-hidden="true"> *</span></label>
+          <select id={id('formation')} name="formation" required data-label={f.course}>
+            <option value="">{f.choose}</option>
+            {formations.map((c) => <option value={c.title.fr} selected={c.title.fr === selected}>{c.title[lang]}</option>)}
+          </select>
+          <span class="error" id={id('formation-err')}></span>
+        </div>
+      )}
+
+      {hasModeChoice && (
+        <div class="field">
+          <label for={id('mode')}>{f.mode}{kind !== 'test_niveau' && <span class="req" aria-hidden="true"> *</span>}</label>
+          <select id={id('mode')} name="mode" required={kind !== 'test_niveau'} data-label={f.mode}>
+            <option value="">{f.choose}</option>
+            {modeChoices.map((m) => <option value={m}>{tr.modes[m]}</option>)}
+          </select>
+          <span class="error" id={id('mode-err')}></span>
+        </div>
+      )}
+
+      {kind === 'inscription' && (
+        <div class="field">
+          <label for={id('niveau')}>{f.level}</label>
+          <select id={id('niveau')} name="niveau" data-label={f.level}>
+            {Object.entries(f.levelOptions).map(([value, label]) => <option value={value === 'unknown' ? 'inconnu' : value}>{label}</option>)}
+          </select>
+        </div>
+      )}
+
+      {kind === 'domicile' && (
+        <div class="field">
+          <label for={id('commune')}>{f.commune}<span class="req" aria-hidden="true"> *</span></label>
+          <select id={id('commune')} name="commune" required data-label={f.commune}>
+            <option value="">{f.choose}</option>
+            {communes.map((c) => <option>{c}</option>)}
+            <option value={lang === 'fr' ? 'Autre' : 'Other'}>{lang === 'fr' ? 'Autre commune' : 'Other district'}</option>
+          </select>
+          <span class="error" id={id('commune-err')}></span>
+        </div>
+      )}
+      {kind === 'domicile' && (
+        <div class="field full">
+          <label for={id('adresse')}>{f.address}<span class="req" aria-hidden="true"> *</span></label>
+          <input id={id('adresse')} name="adresse" type="text" autocomplete="street-address" required maxlength="200" placeholder={lang === 'fr' ? 'Ex. : Riviera 3, près de la pharmacie…' : 'E.g. Riviera 3, near the pharmacy…'} data-label={f.address} />
+          <span class="error" id={id('adresse-err')}></span>
+        </div>
+      )}
+      {kind === 'domicile' && (
+        <div class="field">
+          <label for={id('apprenants')}>{f.learners}</label>
+          <input id={id('apprenants')} name="apprenants" type="number" min="1" max="20" inputmode="numeric" data-label={f.learners} />
+        </div>
+      )}
+      {kind === 'domicile' && (
+        <div class="field">
+          <label for={id('age')}>{f.learnerAge}</label>
+          <input id={id('age')} name="age_niveau" type="text" maxlength="120" placeholder={lang === 'fr' ? 'Ex. : enfant de 9 ans, adulte débutant' : 'E.g. 9-year-old child, adult beginner'} data-label={f.learnerAge} />
+        </div>
+      )}
+
+      {kind === 'entreprise' && (
+        <div class="field">
+          <label for={id('participants')}>{f.teamSize}</label>
+          <input id={id('participants')} name="participants" type="number" min="1" max="5000" inputmode="numeric" data-label={f.teamSize} />
+        </div>
+      )}
+      {kind === 'entreprise' && (
+        <div class="field full">
+          <label for={id('objectifs')}>{f.goals}</label>
+          <textarea id={id('objectifs')} name="objectifs" maxlength="2000" data-label={f.goals}></textarea>
+        </div>
+      )}
+
+      {kind === 'contact' && (
+        <div class="field">
+          <label for={id('sujet')}>{f.subject}</label>
+          <select id={id('sujet')} name="sujet" data-label={f.subject}>
+            {Object.values(f.subjects).map((s) => <option>{s}</option>)}
+          </select>
+        </div>
+      )}
+
+      {hasDays && (
+        <fieldset class="field full" data-label={kind === 'domicile' ? f.slots : f.availability}>
+          <legend>{kind === 'domicile' ? f.slots : f.availability}</legend>
+          <span class="hint">{f.availabilityHint}</span>
+          <div class="checks">
+            {Object.values(f.days).map((label) => (
+              <label><input type="checkbox" name="disponibilites" value={label} />{label}</label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {kind === 'contact' ? (
+        <div class="field full">
+          <label for={id('message')}>{f.message}<span class="req" aria-hidden="true"> *</span></label>
+          <textarea id={id('message')} name="message" required maxlength="2000" data-label={f.message}></textarea>
+          <span class="error" id={id('message-err')}></span>
+        </div>
+      ) : kind !== 'quick' && (
+        <div class="field full">
+          <label for={id('message')}>{hasDays ? f.availabilityDetails : f.messageOptional}</label>
+          <textarea id={id('message')} name="message" maxlength="2000" data-label={f.message}></textarea>
+        </div>
+      )}
+
+      {kind === 'domicile' && <><input type="hidden" name="formation" value={formationByKey('domicile')!.title.fr} /><input type="hidden" name="mode" value="domicile" /></>}
+      {kind === 'entreprise' && <input type="hidden" name="formation" value={formationByKey('entreprise')!.title.fr} />}
+      {kind === 'test_niveau' && (
+        <>
+          <input type="hidden" name="niveau" value="" data-label={lang === 'fr' ? 'Niveau estimé' : 'Estimated level'} data-quiz-level />
+          <input type="hidden" name="score" value="" data-label="Score" data-quiz-score />
+          <input type="hidden" name="formation" value="" data-quiz-course />
+        </>
+      )}
+      <div class="hp" aria-hidden="true">
+        <label for={id('website')}>Website</label>
+        <input id={id('website')} name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+    </div>
+
+    <button class="btn btn--red btn--block" type="submit"><span>{f.submit[kind]}</span></button>
+    <p class="form-notice">{f.consent} <a href={route('privacy', lang)}>{f.privacyLink}</a></p>
+  </form>
+
+  <div class="form-status" data-status="success" hidden tabindex="-1">
+    <h3>{f.successTitle}</h3>
+    <p>{f.successText}</p>
+    <p>{f.successWhatsapp}</p>
+    <div class="btn-row"><a class="btn btn--wa" href={whatsappLink(f.whatsappIntro[type])} target="_blank" rel="noopener" data-wa-link>{tr.cta.whatsapp}</a></div>
+  </div>
+  <div class="form-status" data-status="whatsapp" hidden tabindex="-1">
+    <h3>{f.whatsappTitle}</h3>
+    <p>{f.whatsappText}</p>
+    <div class="btn-row"><a class="btn btn--wa" href={whatsappLink(f.whatsappIntro[type])} target="_blank" rel="noopener" data-wa-link>{f.whatsappAgain}</a></div>
+  </div>
+  <div class="form-status" data-status="error" hidden tabindex="-1" role="alert">
+    <h3>{f.errorTitle}</h3>
+    <p>{f.errorText}</p>
+    <div class="btn-row"><a class="btn btn--wa" href={whatsappLink(f.whatsappIntro[type])} target="_blank" rel="noopener" data-wa-link>{tr.cta.whatsapp}</a></div>
+  </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/forms';
+</script>

@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { testimonials } from '../data/testimonials';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+---
+{testimonials.length > 0 && (
+  <section class="testimonials" aria-labelledby="temoignages">
+    <div class="container testimonials__inner" data-carousel data-dot-label={fr ? 'Témoignage' : 'Testimonial'}>
+      <Icon name="quote-open" class="testimonials__quote" />
+      <h2 class="testimonials__title" id="temoignages">{fr ? 'Témoignages' : 'Testimonials'}</h2>
+      <div class="testimonials__track carousel-track" tabindex="0" aria-label={fr ? 'Témoignages, faites défiler' : 'Testimonials, scroll'}>
+        {testimonials.map((item) => (
+          <figure class="testimonial">
+            <blockquote><p>{item.text[lang]}</p></blockquote>
+            <figcaption><cite>{item.name}</cite><small>{item.role[lang]}</small></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="testimonials__nav">
+        <button type="button" data-prev aria-label={fr ? 'Précédent' : 'Previous'}><Icon name="chevron-left" /></button>
+        <div class="carousel-dots"></div>
+        <button type="button" data-next aria-label={fr ? 'Suivant' : 'Next'}><Icon name="chevron-right" /></button>
+      </div>
+    </div>
+  </section>
+)}

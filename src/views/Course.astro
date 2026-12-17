@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FormationCard from '../components/FormationCard.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { formations, courseHref, type Formation } from '../data/formations';
+import { route, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props { lang: Lang; formation: Formation }
+const { lang, formation: f } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const price = f.price ? f.price[lang] : tr.labels.onQuote;
+const cta = f.form === 'entreprise' ? tr.cta.quote : f.form === 'domicile' ? tr.cta.requestHome : tr.cta.enrollNow;
+const waText = fr ? `Bonjour VEA, je souhaite des informations sur la formation « ${f.title.fr} ».` : `Hello VEA, I would like information about the “${f.title.en}” course.`;
+const others = formations.filter((o) => o.key !== f.key).slice(0, 3);
+const formTitle = f.form === 'entreprise'
+  ? (fr ? 'Demandez votre devis gratuit' : 'Request your free quote')
+  : f.form === 'domicile'
+    ? (fr ? 'Demandez vos cours à domicile' : 'Request home lessons')
+    : (fr ? `Inscription : ${f.title.fr}` : `Enrolment: ${f.title.en}`);
+const formIntro = f.form === 'entreprise'
+  ? (fr ? 'Décrivez votre besoin : nous revenons vers vous avec une proposition adaptée sous 48 heures ouvrées.' : 'Describe your needs: we will send you a tailored proposal within 2 working days.')
+  : f.form === 'domicile'
+    ? (fr ? 'Indiquez votre adresse et vos créneaux : nous vous proposons un formateur près de chez vous.' : 'Give us your address and time slots: we will suggest a trainer near you.')
+    : (fr ? 'Remplissez ce formulaire : nous vous recontactons pour organiser votre test de niveau et votre planning.' : 'Fill in this form: we will contact you to arrange your level test and schedule.');
+
+const courseLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: f.title[lang],
+  description: f.short[lang],
+  url: new URL(courseHref(f, lang), Astro.site).href,
+  inLanguage: 'en',
+  educationalLevel: f.levels[lang],
+  provider: { '@type': 'EducationalOrganization', name: 'Voomenglish Academy', url: new URL(route('home', lang), Astro.site).href },
+};
+---
+<Base
+  lang={lang}
+  title={fr ? `${f.title.fr} à Abidjan (Cocody)` : `${f.title.en} in Abidjan (Cocody)`}
+  description={f.short[lang]}
+  alternates={{ fr: courseHref(f, 'fr'), en: courseHref(f, 'en') }}
+  current="courses"
+  jsonLd={[courseLd]}
+>
+  <PageHero
+    lang={lang}
+    title={f.title[lang]}
+    lead={f.short[lang]}
+    crumbs={[{ label: tr.nav.courses, href: route('courses', lang) }, { label: f.title[lang] }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--red" href="#inscription">{cta}</a>
+      <a class="btn btn--wa" href={whatsappLink(waText)} target="_blank" rel="noopener">{tr.cta.whatsapp}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container course__grid">
+      <div>
+        <div class="block">
+          <p class="block__lead">{f.intro[lang]}</p>
+        </div>
+        <div class="block">
+          <h2 class="block__title">{tr.labels.objectives}</h2>
+          <ul class="bullets">{f.objectives[lang].map((o) => <li>{o}</li>)}</ul>
+        </div>
+        <div class="block">
+          <h2 class="block__title">{tr.labels.audience}</h2>
+          <ul class="bullets">{f.audience[lang].map((o) => <li>{o}</li>)}</ul>
+        </div>
+        <div class="block">
+          <h2 class="block__title">{tr.labels.program}</h2>
+          <ol class="numbered">{f.program.map((m) => <li><strong>{m.title[lang]}</strong><span>{m.text[lang]}</span></li>)}</ol>
+        </div>
+        {f.extra && (
+          <div class="block">
+            <h2 class="block__title">{f.extra.title[lang]}</h2>
+            <p class="note">{f.extra.text[lang]}</p>
+          </div>
+        )}
+      </div>
+
+      <aside class="course__aside panel" aria-labelledby="infos">
+        <h2 class="panel__title" id="infos">{fr ? 'Infos pratiques' : 'Key facts'}</h2>
+        <div class="panel__body">
+          <dl class="facts">
+            <div><dt>{tr.labels.duration}</dt><dd>{f.duration[lang]}</dd></div>
+            <div><dt>{tr.labels.frequency}</dt><dd>{f.frequency[lang]}</dd></div>
+            <div><dt>{tr.labels.format}</dt><dd>{f.modes.map((m) => tr.modes[m]).join(' · ')}</dd></div>
+            <div><dt>{tr.labels.levels}</dt><dd>{f.levels[lang]}</dd></div>
+            <div><dt>{tr.labels.price}</dt><dd class="price">{price}</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn--red" href="#inscription">{cta}</a>
+            <a class="btn btn--outline" href={route('test', lang)}>{tr.cta.freeTest}</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--light" id="inscription" aria-label={formTitle}>
+    <div class="container form-wrap">
+      <LeadForm lang={lang} kind={f.form} formation={f.key} title={formTitle} intro={formIntro} id="f-course" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="autres">
+    <div class="container">
+      <header class="section-head"><h2 class="section-title" id="autres">{tr.labels.otherCourses}</h2></header>
+      <div class="programs__grid programs__grid--3">{others.map((o) => <FormationCard lang={lang} formation={o} />)}</div>
+    </div>
+  </section>
+</Base>

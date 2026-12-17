@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { route, href, t, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props { lang: Lang; current?: RouteKey; switchHref: string }
+const { lang, current, switchHref } = Astro.props;
+const tr = t(lang);
+const links: RouteKey[] = ['home', 'courses', 'pricing', 'about', 'blog', 'contact'];
+const other = lang === 'fr' ? 'en' : 'fr';
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="logo" href={route('home', lang)} aria-label={`VEA – Voomenglish Academy, ${tr.nav.home}`}>
+      <img
+        class="logo__mark"
+        src={href('images/logo-vea-mark-112.webp')}
+        srcset={`${href('images/logo-vea-mark-112.webp')} 271w, ${href('images/logo-vea-mark-168.webp')} 406w`}
+        sizes="80px"
+        width="80"
+        height="33"
+        alt=""
+      />
+      <span class="logo__text"><b>Voom</b>english Academy</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+      <Icon name="menu" class="icon-open" /><Icon name="close" class="icon-close" />
+      <span class="sr-only">{tr.menu}</span>
+    </button>
+
+    <nav class="main-nav" id="menu-principal" aria-label={lang === 'fr' ? 'Menu principal' : 'Main menu'}>
+      <ul>
+        {links.map((key) => (
+          <li><a href={route(key, lang)} aria-current={current === key ? 'page' : undefined}>{tr.nav[key]}</a></li>
+        ))}
+      </ul>
+      <div class="main-nav__actions">
+        <a class="lang-link" href={switchHref} hreflang={other} lang={other}>{other.toUpperCase()}<span class="sr-only"> – {tr.switchTo}</span></a>
+        <a class="btn btn--red btn--sm" href={route('test', lang)} aria-current={current === 'test' ? 'page' : undefined}>{tr.nav.test}</a>
+        <a class="btn btn--blue btn--sm" href={`${route('pricing', lang)}#inscription`}>{tr.cta.enroll}</a>
+      </div>
+    </nav>
+  </div>
+</header>

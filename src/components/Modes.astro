@@ -1,0 +1,36 @@
+---
+// Section « Comment voulez-vous apprendre ? » de l'ancien modèle : trois photos, une par format de cours.
+import Icon from './Icon.astro';
+import { formationByKey, courseHref } from '../data/formations';
+import { href, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const modes = [
+  { color: 'red', img: 'cours-en-ligne.jpg', course: 'en-ligne', title: tr.modes.en_ligne, text: fr ? 'Des cours en direct sur Zoom ou Google Meet, avec supports numériques.' : 'Live classes on Zoom or Google Meet, with digital materials.' },
+  { color: 'navy', img: 'cours-cabinet.jpg', course: 'general', title: tr.modes.presentiel, text: fr ? 'Des cours en petits groupes dans notre centre, en journée, en soirée ou le samedi.' : 'Small group classes at our centre, during the day, in the evening or on Saturday.' },
+  { color: 'blue', img: 'cours-domicile.jpg', course: 'domicile', title: tr.modes.domicile, text: fr ? 'Le formateur se déplace chez vous, à Cocody et dans les environs d’Abidjan.' : 'The trainer comes to your home, in Cocody and around Abidjan.' },
+];
+---
+<section class="learn" aria-labelledby="apprendre">
+  <div class="container">
+    <header class="section-head">
+      <p class="kicker">{fr ? 'Suivez les cours selon votre convenance' : 'Learn the way that suits you'}</p>
+      <h2 class="section-title" id="apprendre">{fr ? 'Comment voulez-vous apprendre ?' : 'How do you want to learn?'}</h2>
+    </header>
+    <div class="learn__grid">
+      {modes.map((m) => (
+        <a class={`mode mode--${m.color}`} href={courseHref(formationByKey(m.course)!, lang)}>
+          <img src={href(`images/${m.img}`)} width="360" height="202" alt="" loading="lazy" />
+          <span class="mode__body">
+            <span class="mode__title">{m.title}</span>
+            <span class="mode__text">{m.text}</span>
+          </span>
+          <Icon name="play-circle" class="mode__play" />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

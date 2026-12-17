@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FormationCard from '../components/FormationCard.astro';
+import Modes from '../components/Modes.astro';
+import Faq from '../components/Faq.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { formations } from '../data/formations';
+import { heroSlides, reassurance, why, steps, faq } from '../data/home';
+import { mission } from '../data/about';
+import { organizationLd } from '../data/schema';
+import { alternatesFor, href, route, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q[lang], acceptedAnswer: { '@type': 'Answer', text: item.a[lang] } })),
+};
+const slideLinks = [
+  { href: route('test', lang), label: tr.cta.freeTest },
+  { href: route('courses', lang), label: tr.nav.allCourses },
+];
+// Couleur, icône et lien de chaque carte, dans l'ordre des engagements (data/home.ts).
+const featureStyle = [
+  { color: 'red', icon: 'reader', link: route('about', lang) },
+  { color: 'blue', icon: 'coaches', link: route('courses', lang) },
+  { color: 'yellow', icon: 'rocket', link: route('courses', lang) },
+  { color: 'navy', icon: 'cert-doc', link: route('test', lang) },
+];
+const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
+---
+<Base
+  lang={lang}
+  title={fr ? 'VEA – Voomenglish Academy | Cours d’anglais à Cocody, Abidjan' : 'VEA – Voomenglish Academy | English courses in Cocody, Abidjan'}
+  description={fr
+    ? 'Cours d’anglais à Abidjan (Cocody) : en présentiel, à domicile et en ligne. Anglais général, professionnel, TOEFL/IELTS/TOEIC, enfants et entreprises. Test de niveau gratuit.'
+    : 'English courses in Abidjan (Cocody): in person, at home and online. General and Business English, TOEFL/IELTS/TOEIC, kids and corporate training. Free level test.'}
+  alternates={alternatesFor('home')}
+  current="home"
+  jsonLd={[organizationLd(lang), faqLd]}
+>
+  <section class="hero" aria-roledescription={fr ? 'carrousel' : 'carousel'} aria-label={fr ? 'À la une' : 'Featured'} data-hero>
+    <img
+      class="hero__media"
+      src={href('images/hero-etudiante-1280.webp')}
+      srcset={[640, 960, 1280, 1672].map((w) => `${href(`images/hero-etudiante-${w}.webp`)} ${w}w`).join(', ')}
+      sizes="100vw"
+      width="1672"
+      height="941"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero__slides">
+      {heroSlides.map((slide, i) => {
+        const Title = i === 0 ? 'h1' : 'h2';
+        return (
+          <div class:list={['hero__slide', { 'is-active': i === 0 }]} role="group" aria-roledescription={fr ? 'diapositive' : 'slide'} aria-label={`${i + 1} / ${heroSlides.length}`}>
+            <div class="container">
+              <div class="hero__content">
+                <p class="hero__kicker">{slide.kicker[lang]}</p>
+                <Title class="hero__title">{slide.title[lang].map((line, j) => (j ? <><br />{line}</> : line))}</Title>
+                <p class="hero__text">{slide.text[lang]}</p>
+                <div class="btn-row">
+                  <a class="btn btn--red" href={slideLinks[i].href}>{slideLinks[i].label} <Icon name="play-circle" class="btn__icon" /></a>
+                  {i === 0 && <a class="btn btn--wa" href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">WhatsApp</a>}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="hero__dots">
+      {heroSlides.map((_, i) => (
+        <button class="hero__dot" type="button" aria-current={i === 0 ? 'true' : 'false'} aria-label={`${fr ? 'Diapositive' : 'Slide'} ${i + 1}`}></button>
+      ))}
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="engagements">
+    <h2 class="sr-only" id="engagements">{fr ? 'Nos engagements' : 'Our commitments'}</h2>
+    <div class="container features__grid">
+      {reassurance.map((item, i) => (
+        <article class={`feature feature--${featureStyle[i].color}`}>
+          <Icon name={featureStyle[i].icon} class="feature__icon" />
+          <h3 class="feature__title">{item.title[lang]}</h3>
+          <p>{item.text[lang]}</p>
+          <a class="feature__more" href={featureStyle[i].link} aria-label={`${tr.cta.learnMore}${fr ? ' : ' : ': '}${item.title[lang]}`}>
+            <Icon name="chevron-right" />
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="qui-sommes-nous">
+    <div class="container about__grid">
+      <div class="about__media">
+        <img
+          src={href('images/anglais-pour-tous-960.webp')}
+          srcset={[640, 960, 1280].map((w) => `${href(`images/anglais-pour-tous-${w}.webp`)} ${w}w`).join(', ')}
+          sizes="(min-width: 1200px) 457px, (min-width: 992px) 40vw, calc(100vw - 30px)"
+          width="1672"
+          height="941"
+          alt={fr ? 'Anglais pour tous : groupe de jeunes femmes souriantes en cercle sous le ciel bleu' : 'English for everyone: a group of smiling young women in a circle under a blue sky'}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="about__text">
+        <p class="kicker">{fr ? 'Académie d’anglais à Cocody, Abidjan' : 'English academy in Cocody, Abidjan'}</p>
+        <h2 class="about__title" id="qui-sommes-nous">{fr ? 'L’anglais pour tous' : 'English for everyone'}</h2>
+        <p>{mission[lang]}</p>
+        <p>{fr ? 'Enfants, étudiants, professionnels et entreprises : chacun trouve sa formule, en classe, à domicile ou en ligne.' : 'Children, students, professionals and companies: everyone finds the right option, in class, at home or online.'}</p>
+        <div class="link-line">
+          <a class="link-more" href={route('about', lang)}>{fr ? 'À propos de VEA' : 'About VEA'} <Icon name="play-circle" /></a>
+          <span class="link-line__rule" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="test-niveau">
+    <div class="container cta-band__inner">
+      <div>
+        <p class="kicker kicker--light">{fr ? 'Gratuit · 20 questions · 10 minutes' : 'Free · 20 questions · 10 minutes'}</p>
+        <h2 class="cta-band__title" id="test-niveau">{fr ? 'Testez votre niveau d’anglais' : 'Test your English level'}</h2>
+      </div>
+      <a class="btn btn--red" href={route('test', lang)}>{fr ? 'Commencer le test' : 'Start the test'} <Icon name="play-circle" class="btn__icon" /></a>
+    </div>
+  </section>
+
+  <Modes lang={lang} />
+
+  <section class="stats" aria-labelledby="pourquoi">
+    <div class="container">
+      <header class="section-head section-head--light">
+        <p class="kicker kicker--light">{fr ? 'Pourquoi VEA' : 'Why VEA'}</p>
+        <h2 class="section-title" id="pourquoi">{fr ? 'Pourquoi nous choisir' : 'Why choose us'}</h2>
+      </header>
+      <ul class="stats__grid">
+        {why.map((item, i) => (
+          <li class="stat">
+            <Icon name={whyIcons[i]} class="stat__icon" />
+            <h3 class="stat__label">{item.title[lang]}</h3>
+            <p class="stat__text">{item.text[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="programs" aria-labelledby="formations">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Des programmes adaptés à vos objectifs' : 'Programmes adapted to your goals'}</p>
+        <h2 class="section-title" id="formations">{fr ? 'Nos formations' : 'Our courses'}</h2>
+      </header>
+      <div class="programs__grid">
+        {formations.map((f) => <FormationCard lang={lang} formation={f} />)}
+      </div>
+      <div class="link-line link-line--center">
+        <span class="link-line__rule" aria-hidden="true"></span>
+        <a class="link-more" href={route('courses', lang)}>{tr.nav.allCourses} <Icon name="play-circle" /></a>
+        <span class="link-line__rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="etapes">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Comment ça marche' : 'How it works'}</p>
+        <h2 class="section-title" id="etapes">{fr ? 'Votre parcours en 4 étapes' : 'Your journey in 4 steps'}</h2>
+      </header>
+      <ol class="steps__grid">
+        {steps.map((s) => (
+          <li class="step">
+            <h3 class="step__title">{s.title[lang]}</h3>
+            <p>{s.text[lang]}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="link-line link-line--center">
+        <span class="link-line__rule" aria-hidden="true"></span>
+        <a class="link-more" href={route('test', lang)}>{fr ? 'Commencer par le test gratuit' : 'Start with the free test'} <Icon name="play-circle" /></a>
+        <span class="link-line__rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials lang={lang} />
+
+  <section class="section section--light" aria-labelledby="faq">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2 class="section-title" id="faq">{fr ? 'Questions fréquentes' : 'Frequently asked questions'}</h2>
+        <p>{fr ? 'Vous ne trouvez pas votre réponse ? Écrivez-nous sur WhatsApp.' : 'Can’t find your answer? Message us on WhatsApp.'}</p>
+      </header>
+      <Faq lang={lang} items={faq} />
+    </div>
+  </section>
+
+  <CtaFinal
+    lang={lang}
+    withForm
+    title={fr ? 'Prêt(e) à parler anglais avec confiance ?' : 'Ready to speak English with confidence?'}
+    text={fr ? 'Commencez par un test de niveau gratuit. Nous vous proposons ensuite la formation et le format les plus adaptés à vos objectifs.' : 'Start with a free level test. We then suggest the course and format that best fit your goals.'}
+  />
+</Base>

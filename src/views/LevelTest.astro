@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { questions, levels, thresholds } from '../data/quiz';
+import { formationByKey, courseHref } from '../data/formations';
+import { alternatesFor, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const dontKnow = fr ? 'Je ne sais pas' : "I don't know";
+const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
+---
+<Base
+  lang={lang}
+  title={fr ? 'Test de niveau d’anglais gratuit en ligne (A1 à C1)' : 'Free online English level test (A1 to C1)'}
+  description={fr
+    ? 'Évaluez gratuitement votre niveau d’anglais en 20 questions (A1 à C1). Résultat immédiat, recommandation de formation et conseils personnalisés par VEA à Abidjan.'
+    : 'Check your English level for free with 20 questions (A1 to C1). Instant result, course recommendation and personal advice from VEA in Abidjan.'}
+  alternates={alternatesFor('test')}
+  current="test"
+>
+  <PageHero
+    lang={lang}
+    title={fr ? 'Test de niveau d’anglais gratuit' : 'Free English level test'}
+    lead={fr ? '20 questions, environ 10 minutes. Vous obtenez une estimation de votre niveau (A1 à C1) et une recommandation de formation.' : '20 questions, about 10 minutes. You get an estimate of your level (A1 to C1) and a course recommendation.'}
+    crumbs={[{ label: tr.nav.test }]}
+  />
+
+  <section class="section section--light">
+    <div class="container quiz" data-quiz data-wa-template={fr ? 'Bonjour VEA, j’ai fait le test de niveau sur votre site. Résultat : {level} ({score}/20). Je souhaite un plan de formation.' : 'Hello VEA, I took the level test on your website. Result: {level} ({score}/20). I would like a learning plan.'}>
+      <div class="panel">
+        <p class="panel__title">{tr.nav.test}</p>
+        <div class="panel__body">
+          <div class="quiz-step" data-step="intro">
+            <h2 class="block__title">{fr ? 'Avant de commencer' : 'Before you start'}</h2>
+            <ul class="bullets">
+              <li>{fr ? '20 questions à choix multiple, de la plus simple à la plus difficile.' : '20 multiple-choice questions, from easiest to hardest.'}</li>
+              <li>{fr ? 'Aucune limite de temps : comptez environ 10 minutes.' : 'No time limit: allow about 10 minutes.'}</li>
+              <li>{fr ? 'Répondez sans aide. Si vous ne savez pas, choisissez « Je ne sais pas ».' : 'Answer without help. If you do not know, choose “I don’t know”.'}</li>
+              <li>{fr ? 'Gratuit et sans inscription. Vos réponses restent sur votre appareil.' : 'Free, no sign-up. Your answers stay on your device.'}</li>
+            </ul>
+            <button class="btn btn--red" type="button" data-start style="margin-top:28px">{fr ? 'Commencer le test' : 'Start the test'}</button>
+            <noscript><p class="note" style="margin-top:16px">{fr ? 'Activez JavaScript pour faire le test, ou écrivez-nous sur WhatsApp.' : 'Turn on JavaScript to take the test, or message us on WhatsApp.'}</p></noscript>
+          </div>
+
+          <form class="quiz-step" data-step="questions" hidden>
+            <div class="quiz-progress" aria-hidden="true">
+              <span data-counter>1 / {questions.length}</span>
+              <span class="quiz-bar"><span data-bar></span></span>
+            </div>
+            {questions.map((q, i) => (
+              <fieldset class:list={['quiz-q', { 'is-current': i === 0 }]} data-answer={q.answer} data-level={q.level}>
+                <legend>Question {i + 1} / {questions.length}</legend>
+                <p class="prompt" lang="en">{q.prompt.replace('___', '_____')}</p>
+                <div class="quiz-options">
+                  {q.options.map((o, j) => (
+                    <label><input type="radio" name={`q${i}`} value={j} /><span lang="en">{o}</span></label>
+                  ))}
+                  <label><input type="radio" name={`q${i}`} value="-1" /><span>{dontKnow}</span></label>
+                </div>
+              </fieldset>
+            ))}
+            <div class="quiz-nav">
+              <button class="btn btn--outline" type="button" data-prev>{fr ? 'Précédent' : 'Previous'}</button>
+              <button class="btn btn--navy" type="button" data-next disabled data-label-next={fr ? 'Suivant' : 'Next'} data-label-last={fr ? 'Voir mon résultat' : 'See my result'}>
+                <span>{fr ? 'Suivant' : 'Next'}</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="quiz-step quiz-result" data-step="result" hidden tabindex="-1">
+            <p class="kicker">{fr ? 'Votre résultat' : 'Your result'}</p>
+            {order.map((code) => {
+              const lv = levels[code];
+              const course = formationByKey(lv.course)!;
+              return (
+                <div data-level-block={code} data-course-title={course.title.fr} hidden>
+                  <div class="result-level" style="margin-top:14px">
+                    <span class="result-badge">{code}</span>
+                    <div>
+                      <h2>{fr ? 'Niveau' : 'Level'} {code} · {lv.name[lang]}</h2>
+                      <p class="result-score"><span data-score-text></span></p>
+                    </div>
+                  </div>
+                  <ol class="level-scale" aria-hidden="true">
+                    {order.map((c) => <li class:list={{ 'is-active': c === code }}>{c}</li>)}
+                  </ol>
+                  <p>{lv.text[lang]}</p>
+                  <p class="note"><strong>{fr ? 'Notre recommandation : ' : 'Our recommendation: '}</strong>{lv.advice[lang]}</p>
+                  <div class="btn-row">
+                    <a class="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener" data-wa-result>{fr ? 'Recevoir mon plan sur WhatsApp' : 'Get my plan on WhatsApp'}</a>
+                    <a class="btn btn--outline" href={courseHref(course, lang)}>{course.title[lang]}</a>
+                  </div>
+                </div>
+              );
+            })}
+            <p class="form-notice" style="margin-top:22px">
+              {fr ? 'Ce test donne une estimation. Un formateur confirme votre niveau lors de votre premier rendez-vous, avec une partie orale.' : 'This test gives an estimate. A trainer confirms your level at your first meeting, with a speaking part.'}
+              {' '}<button class="btn-linklike" type="button" data-restart>{fr ? 'Refaire le test' : 'Take the test again'}</button>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-step" style="margin-top:30px" data-step="lead" hidden>
+        <LeadForm
+          lang={lang}
+          kind="test_niveau"
+          id="f-test"
+          title={fr ? 'Recevez votre plan de formation personnalisé' : 'Get your personal learning plan'}
+          intro={fr ? 'Laissez vos coordonnées : un conseiller vous recontacte avec une proposition adaptée à votre niveau.' : 'Leave your details: an adviser will contact you with a proposal adapted to your level.'}
+        />
+      </div>
+    </div>
+  </section>
+  <script is:inline type="application/json" id="quiz-thresholds" set:html={JSON.stringify(thresholds)} />
+  <script>
+    import '../scripts/quiz';
+  </script>
+</Base>

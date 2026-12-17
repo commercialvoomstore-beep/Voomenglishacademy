@@ -1,0 +1,9 @@
+---
+import { icons } from './icons';
+
+interface Props { name: string; class?: string }
+const { name, class: cls } = Astro.props;
+const icon = icons[name];
+if (!icon) throw new Error(`Icône inconnue : ${name}`);
+---
+<svg class={cls} viewBox={icon.viewBox} aria-hidden="true" set:html={icon.body} />

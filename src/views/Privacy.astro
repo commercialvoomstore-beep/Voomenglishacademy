@@ -1,0 +1,45 @@
+---
+// Modèle de politique de confidentialité. À faire relire et compléter (responsable, durée de conservation) avant la mise en ligne définitive.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { alternatesFor, route, t, type Lang } from '../i18n/ui';
+import { site } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const sections = fr
+  ? [
+      { h: 'Qui sommes-nous ?', p: [`Voomenglish Academy (VEA) est une académie de formation en anglais située à ${site.address.district}, ${site.address.city} (${site.address.country}). Ce site présente nos formations et permet de nous envoyer des demandes.`] },
+      { h: 'Quelles données collectons-nous ?', p: ['Uniquement les informations que vous saisissez dans nos formulaires : nom, téléphone, e-mail, formation souhaitée, mode de cours, niveau, disponibilités, adresse (pour les cours à domicile), entreprise (pour les devis) et votre message. Le test de niveau se fait dans votre navigateur : vos réponses ne nous sont envoyées que si vous remplissez le formulaire qui suit le résultat (niveau et score).'] },
+      { h: 'Pourquoi ?', p: ['Pour répondre à votre demande : vous recontacter, organiser votre test de niveau, établir un devis et gérer votre inscription. Nous n’utilisons pas vos données à des fins publicitaires et nous ne les vendons pas.'] },
+      { h: 'Où sont-elles stockées ?', p: ['Les demandes sont enregistrées dans une base de données sécurisée hébergée par notre prestataire Supabase, accessible seulement à l’équipe VEA. Si vous choisissez WhatsApp, votre message passe par ce service et suit ses propres conditions.'] },
+      { h: 'Combien de temps ?', p: ['Nous conservons vos données le temps nécessaire au traitement de votre demande et au suivi de votre formation, puis nous les supprimons.'] },
+      { h: 'Vos droits', p: ['Conformément à la loi ivoirienne n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel, vous pouvez demander l’accès, la rectification ou la suppression de vos données, et vous opposer à leur traitement. Contactez-nous par WhatsApp, par téléphone ou via la page Contact.'] },
+      { h: 'Cookies et mesure d’audience', p: ['Ce site n’utilise pas de cookies publicitaires ni d’outil de suivi. La carte de la page Contact est fournie par Google Maps, qui peut déposer ses propres cookies lorsque vous l’affichez.'] },
+    ]
+  : [
+      { h: 'Who we are', p: [`Voomenglish Academy (VEA) is an English training academy located in ${site.address.district}, ${site.address.city} (Côte d’Ivoire). This website presents our courses and lets you send us requests.`] },
+      { h: 'What data we collect', p: ['Only the information you enter in our forms: name, phone, email, chosen course, class format, level, availability, address (for home lessons), company (for quotes) and your message. The level test runs in your browser: your answers are only sent to us if you fill in the form after the result (level and score).'] },
+      { h: 'Why', p: ['To answer your request: contact you, arrange your level test, prepare a quote and manage your enrolment. We do not use your data for advertising and we do not sell it.'] },
+      { h: 'Where it is stored', p: ['Requests are stored in a secure database hosted by our provider Supabase, and only the VEA team can access it. If you choose WhatsApp, your message goes through that service and follows its own terms.'] },
+      { h: 'How long', p: ['We keep your data for as long as necessary to handle your request and follow up your training, then we delete it.'] },
+      { h: 'Your rights', p: ['In line with Ivorian law no. 2013-450 of 19 June 2013 on the protection of personal data, you can ask to access, correct or delete your data, and object to its processing. Contact us by WhatsApp, by phone or through the Contact page.'] },
+      { h: 'Cookies and analytics', p: ['This website does not use advertising cookies or tracking tools. The map on the Contact page is provided by Google Maps, which may set its own cookies when you display it.'] },
+    ];
+---
+<Base
+  lang={lang}
+  title={fr ? 'Politique de confidentialité' : 'Privacy policy'}
+  description={fr ? 'Comment Voomenglish Academy collecte, utilise et protège les informations envoyées par les formulaires du site.' : 'How Voomenglish Academy collects, uses and protects the information sent through the website forms.'}
+  alternates={alternatesFor('privacy')}
+>
+  <PageHero lang={lang} title={fr ? 'Politique de confidentialité' : 'Privacy policy'} crumbs={[{ label: tr.footer.privacy }]} />
+  <section class="section">
+    <div class="container prose">
+      {sections.map((s) => <><h2>{s.h}</h2>{s.p.map((x) => <p>{x}</p>)}</>)}
+      <p><a href={route('contact', lang)}>{tr.nav.contact}</a></p>
+    </div>
+  </section>
+</Base>

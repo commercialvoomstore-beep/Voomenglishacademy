@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import { formations, courseHref } from '../data/formations';
+import { faq } from '../data/home';
+import { alternatesFor, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const included = fr
+  ? ['Test de niveau offert', 'Supports de cours inclus', 'Suivi et bilans réguliers', 'Certificat de niveau VEA']
+  : ['Free level test', 'Course materials included', 'Regular follow-up and reviews', 'VEA level certificate'];
+const payments = fr
+  ? ['Orange Money', 'MTN Mobile Money', 'Wave', 'Espèces', 'Virement bancaire']
+  : ['Orange Money', 'MTN Mobile Money', 'Wave', 'Cash', 'Bank transfer'];
+const pricingFaq = faq.filter((_, i) => [0, 1, 3].includes(i));
+---
+<Base
+  lang={lang}
+  title={fr ? 'Tarifs et inscription aux cours d’anglais' : 'English course prices and enrolment'}
+  description={fr
+    ? 'Tarifs des formations VEA à Abidjan, devis gratuit et inscription en ligne. Paiement par Mobile Money (Orange Money, MTN, Wave), espèces ou virement.'
+    : 'VEA course prices in Abidjan, free quote and online enrolment. Pay by Mobile Money (Orange Money, MTN, Wave), cash or bank transfer.'}
+  alternates={alternatesFor('pricing')}
+  current="pricing"
+>
+  <PageHero
+    lang={lang}
+    title={fr ? 'Tarifs et inscription' : 'Prices and enrolment'}
+    lead={fr ? 'Des formules adaptées à chaque profil. Le tarif dépend de la formation, du format et du nombre d’heures : demandez votre devis gratuit, nous répondons rapidement.' : 'Options for every profile. The price depends on the course, the format and the number of hours: ask for your free quote, we answer quickly.'}
+    crumbs={[{ label: tr.nav.pricing }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--red" href="#inscription">{tr.cta.enrollNow}</a>
+      <a class="btn btn--wa" href={whatsappLink(fr ? 'Bonjour VEA, je souhaite connaître vos tarifs.' : 'Hello VEA, I would like to know your prices.')} target="_blank" rel="noopener">{tr.cta.quote}</a>
+    </div>
+  </PageHero>
+
+  <section class="programs" aria-labelledby="grille">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Toutes nos formations' : 'All our courses'}</p>
+        <h2 class="section-title" id="grille">{fr ? 'Grille des tarifs' : 'Price list'}</h2>
+      </header>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col">{fr ? 'Formation' : 'Course'}</th>
+              <th scope="col">{tr.labels.format}</th>
+              <th scope="col">{tr.labels.duration}</th>
+              <th scope="col">{tr.labels.price}</th>
+              <th scope="col"><span class="sr-only">{fr ? 'Action' : 'Action'}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {formations.map((f) => (
+              <tr>
+                <th scope="row"><a href={courseHref(f, lang)}>{f.title[lang]}</a></th>
+                <td>{f.modes.map((m) => tr.modes[m]).join(', ')}</td>
+                <td>{f.duration[lang]}</td>
+                <td class="price">{f.price ? f.price[lang] : tr.labels.onQuote}</td>
+                <td><a class="btn btn--outline btn--sm" href={`${courseHref(f, lang)}#inscription`}>{f.form === 'entreprise' ? tr.cta.quote : tr.cta.enroll}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="programs__grid programs__grid--2" style="margin-top:30px">
+        <div class="program program--navy">
+          <h3 class="program__title">{fr ? 'Inclus dans toutes les formations' : 'Included in every course'}</h3>
+          <ul class="bullets">{included.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="program program--yellow">
+          <h3 class="program__title">{fr ? 'Moyens de paiement' : 'Payment methods'}</h3>
+          <p>{fr ? 'Payez simplement par Mobile Money, en espèces ou par virement, par mois ou pour toute la formation.' : 'Pay easily by Mobile Money, in cash or by bank transfer, monthly or for the whole course.'}</p>
+          <ul class="bullets" style="margin-top:14px">{payments.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inscription" aria-label={fr ? 'Formulaire d’inscription' : 'Enrolment form'}>
+    <div class="container form-wrap">
+      <LeadForm
+        lang={lang}
+        kind="inscription"
+        id="f-pricing"
+        title={fr ? 'Formulaire d’inscription' : 'Enrolment form'}
+        intro={fr ? 'Remplissez ce formulaire : nous vous recontactons pour confirmer votre inscription, votre test de niveau et le tarif.' : 'Fill in this form: we will contact you to confirm your enrolment, your level test and the price.'}
+      />
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="faq-tarifs">
+    <div class="container">
+      <header class="section-head"><h2 class="section-title" id="faq-tarifs">{fr ? 'Questions sur les tarifs' : 'Questions about prices'}</h2></header>
+      <Faq lang={lang} items={pricingFaq} />
+    </div>
+  </section>
+</Base>

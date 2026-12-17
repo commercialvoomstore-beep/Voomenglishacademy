@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { formations, courseHref } from '../data/formations';
+import { route, t, type Lang, type RouteKey } from '../i18n/ui';
+import { site, whatsappLink } from '../config/site';
+
+interface Props { lang: Lang; switchHref: string }
+const { lang, switchHref } = Astro.props;
+const tr = t(lang);
+const links: RouteKey[] = ['test', 'pricing', 'about', 'blog', 'contact'];
+const socials = Object.entries(site.socials).filter(([, url]) => url);
+const address = [site.address.street, site.address.district, site.address.city].filter(Boolean).join(', ');
+const other = lang === 'fr' ? 'en' : 'fr';
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">{tr.footer.contact}</h2>
+      <ul class="site-footer__list">
+        <li><span>{tr.labels.whatsapp}</span><a href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">{site.phoneDisplay}</a></li>
+        <li><span>{tr.labels.phone}</span><a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a></li>
+        {site.email && <li><span>{tr.labels.email}</span><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+        <li><span>{tr.labels.address}</span>{address}, {site.address.country}</li>
+        <li><span>{tr.labels.hours}</span>{site.hours[lang].map((line, i) => <>{i > 0 && <br />}{line}</>)}</li>
+      </ul>
+      {socials.length > 0 && (
+        <ul class="socials" aria-label={tr.footer.follow}>
+          {socials.map(([name, url]) => (
+            <li><a href={url} target="_blank" rel="noopener" aria-label={name}><Icon name={name} /></a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <nav class="site-footer__col" aria-labelledby="footer-courses">
+      <h2 class="site-footer__title" id="footer-courses">{tr.footer.courses}</h2>
+      <ul class="site-footer__list">
+        {formations.map((f) => <li><a href={courseHref(f, lang)}>{f.title[lang]}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-labelledby="footer-links">
+      <h2 class="site-footer__title" id="footer-links">{tr.footer.links}</h2>
+      <ul class="site-footer__list">
+        {links.map((key) => <li><a href={route(key, lang)}>{tr.nav[key]}</a></li>)}
+        <li><a href={route('privacy', lang)}>{tr.footer.privacy}</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container site-footer__legal">
+    <p>&copy; {new Date().getFullYear()} <b>VEA – Voomenglish Academy</b>. {tr.footer.rights}</p>
+    <p class="site-footer__links">
+      <a href={route('privacy', lang)}>{tr.footer.privacy}</a>
+      <a href={switchHref} hreflang={other} lang={other}>{tr.switchTo}</a>
+    </p>
+  </div>
+</footer>

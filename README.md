@@ -1,21 +1,69 @@
-# Voom English Academy
+# VEA – Voomenglish Academy
 
-Site vitrine statique en HTML, CSS et JavaScript, sans dépendance.
+Site web de Voomenglish Academy, académie d'anglais à Cocody (Abidjan) : cours en présentiel, à domicile et en ligne.
+Site statique bilingue (français à la racine, anglais sous `/en/`), construit avec [Astro](https://astro.build).
 
-## Ouvrir le site
+En ligne : https://commercialvoomstore-beep.github.io/Voomenglishacademy/
 
-Ouvrez `index.html` dans un navigateur.
+## Pages
 
-## Avant la mise en ligne
+- Accueil, formations (une page par formation), test de niveau (20 questions, A1 à C1), à propos, tarifs et inscription, blog, contact, confidentialité.
+- Espace administrateur : `/admin/` (demandes enregistrées dans Supabase).
+- Bouton WhatsApp flottant sur toutes les pages, plan du site (`sitemap.xml`) et données structurées pour Google.
 
-- **Photos** : les fichiers de `assets/img/` (`certification.jpg`, `cours-*.jpg`, `hero-bg.jpg`) viennent des captures du site de référence. Remplacez-les par vos propres photos, avec les mêmes noms de fichiers.
-- **Témoignages** : les textes, prénoms et initiales sont des exemples. Mettez les avis réels de vos élèves dans `index.html`.
-- **Textes et chiffres** : vérifiez la mention « agréé de l'État » et les chiffres (100+, 3000+, 100 %, 75+).
-- **Réseaux sociaux** : mettez vos adresses dans les liens `href="#"` du pied de page et de la fenêtre de connexion.
-- **Vidéo** : mettez l'adresse d'intégration de la vidéo dans l'attribut `data-video` de `#modal-video`.
-- **Formulaires** : connexion, inscription, mot de passe oublié et newsletter vérifient les champs, mais n'envoient encore aucune donnée. Branchez l'envoi dans `assets/js/main.js`, à la ligne marquée `shortcut:`.
+## Travailler en local
+
+Il faut Node.js 22.23.4 ou plus récent.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/Voomenglishacademy/
+npm run build    # site final dans dist/
+npm run preview  # aperçu du site final
+```
+
+## Modifier le contenu
+
+| Contenu | Fichier |
+| --- | --- |
+| Numéros WhatsApp et téléphone, e-mail, adresse, horaires, réseaux sociaux | `src/config/site.ts` |
+| Formations (textes, durées, programmes, tarifs) | `src/data/formations.ts` |
+| Accueil (avantages, étapes, FAQ) | `src/data/home.ts` |
+| À propos (mission, valeurs, équipe, méthode) | `src/data/about.ts` |
+| Témoignages (la section apparaît dès le premier témoignage) | `src/data/testimonials.ts` |
+| Questions du test de niveau | `src/data/quiz.ts` |
+| Articles du blog | `src/data/blog.ts` |
+| Textes communs (menus, boutons, formulaires) en français et en anglais | `src/i18n/ui.ts` |
+| Couleurs et mise en page | `src/styles/global.css` |
+| Photos de l'accueil, logo, image de partage | `public/images/`, `public/og-image.jpg` |
+
+Pour afficher un tarif, remplacez `price: null` par un texte dans les deux langues, par exemple
+`price: { fr: 'À partir de 50 000 FCFA / mois', en: 'From 50,000 FCFA / month' }`. Avec `null`, le site affiche « Sur devis ».
+
+## Formulaires
+
+- Sans configuration, chaque formulaire ouvre WhatsApp avec la demande déjà rédigée.
+- Avec Supabase, les demandes sont enregistrées, l'équipe reçoit un e-mail et l'espace administrateur les affiche. Suivez le guide [`docs/SUPABASE.md`](docs/SUPABASE.md).
+
+## Déploiement
+
+Le fichier `.github/workflows/deploy.yml` construit et publie le site sur GitHub Pages à chaque envoi sur la branche.
+Réglage nécessaire une seule fois : **Settings > Pages > Build and deployment > Source : GitHub Actions**.
+
+Variables facultatives (**Settings > Secrets and variables > Actions > Variables**) :
+
+- `PUBLIC_SUPABASE_URL` et `PUBLIC_SUPABASE_ANON_KEY` : connexion à Supabase ;
+- `SITE_URL` et `BASE_PATH` : pour un nom de domaine personnalisé (par exemple `SITE_URL=https://www.voomenglish.com` et `BASE_PATH=/`).
+
+## Avant la mise en ligne définitive
+
+- Remplacez les valeurs d'exemple de `src/config/site.ts` (numéro WhatsApp, téléphone, adresse, horaires, e-mail, réseaux sociaux).
+- Relisez les durées, fréquences, programmes et tarifs dans `src/data/formations.ts`, et les réponses de la FAQ dans `src/data/home.ts`.
+- Ajoutez les noms et photos de l'équipe (`src/data/about.ts`) et de vrais témoignages (`src/data/testimonials.ts`).
+- Faites relire la politique de confidentialité (`src/views/Privacy.astro`).
+- Remplacez les photos `public/images/cours-*.jpg` et `src/assets/img/hero-bg.jpg` : elles viennent des captures du site de référence. Gardez les mêmes noms de fichiers.
 
 ## Licences
 
-- Polices : TeX Gyre Adventor (GUST Font License) et Roboto (SIL Open Font License). Les textes des licences sont dans `assets/fonts/`.
-- Icônes : formes simples et icônes [Tabler](https://tabler.io/icons) (licence MIT, texte dans `assets/TABLER-ICONS-LICENSE.txt`).
+- Icônes : [Tabler Icons](https://tabler.io/icons), licence MIT (`docs/LICENCE-ICONES-TABLER.txt`).
+- Polices : Adventor (licence GUST, `public/fonts/GUST-FONT-LICENSE.txt`) et Roboto (SIL Open Font License, `public/fonts/ROBOTO-OFL.txt`), dans `src/assets/fonts`.

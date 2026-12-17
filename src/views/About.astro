@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { mission, vision, values, team, method } from '../data/about';
+import { alternatesFor, href, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const colors = ['red', 'blue', 'yellow', 'navy'];
+---
+<Base
+  lang={lang}
+  title={fr ? 'À propos de VEA, académie d’anglais à Cocody' : 'About VEA, English academy in Cocody'}
+  description={fr
+    ? 'Découvrez Voomenglish Academy (VEA) : notre mission, notre vision, nos valeurs, notre équipe de formateurs et notre méthode orientée oral, à Cocody, Abidjan.'
+    : 'Discover Voomenglish Academy (VEA): our mission, vision, values, trainers and speaking-first method, in Cocody, Abidjan.'}
+  alternates={alternatesFor('about')}
+  current="about"
+>
+  <PageHero
+    lang={lang}
+    title={fr ? 'À propos de VEA' : 'About VEA'}
+    lead={fr ? 'Voomenglish Academy est une académie d’anglais basée à Cocody, Abidjan. Nous accompagnons enfants, étudiants, professionnels et entreprises, en classe, à domicile et en ligne.' : 'Voomenglish Academy is an English academy based in Cocody, Abidjan. We support children, students, professionals and companies, in class, at home and online.'}
+    crumbs={[{ label: tr.nav.about }]}
+  />
+
+  <section class="about" aria-labelledby="mission">
+    <div class="container about__grid">
+      <div class="about__media">
+        <img
+          src={href('images/anglais-pour-tous-960.webp')}
+          srcset={[640, 960, 1280].map((w) => `${href(`images/anglais-pour-tous-${w}.webp`)} ${w}w`).join(', ')}
+          sizes="(min-width: 1200px) 457px, (min-width: 992px) 40vw, calc(100vw - 30px)"
+          width="1672"
+          height="941"
+          alt={fr ? 'Anglais pour tous : groupe de jeunes femmes souriantes en cercle sous le ciel bleu' : 'English for everyone: a group of smiling young women in a circle under a blue sky'}
+          decoding="async"
+        />
+      </div>
+      <div class="about__text">
+        <p class="kicker">Voomenglish Academy</p>
+        <h2 class="about__title" id="mission">{fr ? 'Notre mission' : 'Our mission'}</h2>
+        <p>{mission[lang]}</p>
+        <h3>{fr ? 'Notre vision' : 'Our vision'}</h3>
+        <p>{vision[lang]}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs" aria-labelledby="valeurs">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Nos valeurs' : 'Our values'}</p>
+        <h2 class="section-title" id="valeurs">{fr ? 'Ce qui nous guide chaque jour' : 'What guides us every day'}</h2>
+      </header>
+      <div class="programs__grid">
+        {values.map((v, i) => (
+          <div class={`program program--${colors[i]}`}>
+            <h3 class="program__title">{v.title[lang]}</h3>
+            <p>{v.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="methode">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Notre méthode' : 'Our method'}</p>
+        <h2 class="section-title" id="methode">{fr ? 'Apprendre en parlant, progresser en confiance' : 'Learn by speaking, progress with confidence'}</h2>
+      </header>
+      <ol class="steps__grid">
+        {method.map((m) => <li class="step"><h3 class="step__title">{m.title[lang]}</h3><p>{m.text[lang]}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="programs" aria-labelledby="equipe">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Notre équipe' : 'Our team'}</p>
+        <h2 class="section-title" id="equipe">{fr ? 'Une équipe à votre écoute' : 'A team that listens to you'}</h2>
+        <p>{fr ? 'Des formateurs qualifiés et une équipe d’accueil qui vous accompagnent de l’inscription au certificat.' : 'Qualified trainers and a welcome team who support you from enrolment to certificate.'}</p>
+      </header>
+      <div class="programs__grid">
+        {team.map((m, i) => (
+          <div class={`program program--${colors[i]}`}>
+            <h3 class="program__title">{m.role[lang]}</h3>
+            <p>{m.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal
+    lang={lang}
+    title={fr ? 'Rejoignez les apprenants de VEA' : 'Join VEA’s learners'}
+    text={fr ? 'Faites le test de niveau gratuit ou écrivez-nous : nous construisons ensemble votre plan de formation.' : 'Take the free level test or message us: together we build your learning plan.'}
+  />
+</Base>

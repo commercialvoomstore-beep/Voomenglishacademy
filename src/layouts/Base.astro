@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import adventorBold from '../assets/fonts/adventor-bold.woff2?url';
+import roboto400 from '../assets/fonts/roboto-400.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { href, t, type Lang, type RouteKey } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  alternates: { fr: string; en: string };
+  current?: RouteKey;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: object[];
+}
+
+const { lang, title, description, alternates, current, image = 'og-image.jpg', type = 'website', noindex = false, jsonLd = [] } = Astro.props;
+const tr = t(lang);
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const abs = (path: string) => new URL(path, Astro.site).href;
+const fullTitle = title.includes('Voomenglish') ? title : `${title} | VEA – Voomenglish Academy`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={abs(alternates[lang])} />}
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="fr" href={abs(alternates.fr)} />
+        <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
+        <link rel="alternate" hreflang="x-default" href={abs(alternates.fr)} />
+      </>
+    )}
+    <meta name="theme-color" content="#1d4080" />
+    <link rel="icon" type="image/png" sizes="32x32" href={href('favicon-32.png')} />
+    <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
+    <link rel="manifest" href={href('site.webmanifest')} />
+    <link rel="preload" href={adventorBold} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={roboto400} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="VEA – Voomenglish Academy" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(alternates[lang])} />
+    <meta property="og:image" content={abs(href(image))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_US' : 'fr_FR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">{tr.skip}</a>
+    <Header lang={lang} current={current} switchHref={alternates[other]} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} switchHref={alternates[other]} />
+    <aside aria-label={lang === 'fr' ? 'Raccourcis' : 'Shortcuts'}>
+      <a class="wa-float" href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener" aria-label={tr.whatsappFloat}>
+        <Icon name="whatsapp" />
+      </a>
+      <button class="back-to-top" type="button" aria-label={lang === 'fr' ? 'Revenir en haut de la page' : 'Back to top'} data-to-top>
+        <Icon name="chevron-up" />
+      </button>
+    </aside>
+    <script>
+      import '../scripts/ui';
+    </script>
+  </body>
+</html>

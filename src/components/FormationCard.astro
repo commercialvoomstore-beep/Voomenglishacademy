@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { courseHref, type Formation } from '../data/formations';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; formation: Formation }
+const { lang, formation: f } = Astro.props;
+const color = { navy: 'navy', red: 'red', sky: 'blue', amber: 'yellow' }[f.tone];
+---
+<article class={`program program--${color}`}>
+  <h3 class="program__title"><a href={courseHref(f, lang)}>{f.title[lang]}</a></h3>
+  <p>{f.short[lang]}</p>
+  <p class="program__meta">{f.levels[lang]} · {f.duration[lang]}</p>
+  <span class="link-more" aria-hidden="true">{t(lang).cta.learnMore} <Icon name="play-circle" /></span>
+</article>

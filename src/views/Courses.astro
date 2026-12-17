@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FormationCard from '../components/FormationCard.astro';
+import Modes from '../components/Modes.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { formations } from '../data/formations';
+import { alternatesFor, route, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+---
+<Base
+  lang={lang}
+  title={fr ? 'Formations en anglais à Abidjan' : 'English courses in Abidjan'}
+  description={fr
+    ? 'Toutes les formations VEA : anglais général A1–C1, anglais professionnel, cours individuels TOEFL/IELTS/TOEIC, cours à domicile, entreprise, bootcamp, enfants et cours en ligne.'
+    : 'All VEA courses: General English A1–C1, Business English, one-to-one TOEFL/IELTS/TOEIC lessons, home lessons, corporate training, bootcamp, kids and online classes.'}
+  alternates={alternatesFor('courses')}
+  current="courses"
+>
+  <PageHero
+    lang={lang}
+    title={fr ? 'Nos formations en anglais' : 'Our English courses'}
+    lead={fr ? 'Huit formules pour apprendre à votre rythme, selon votre âge, votre niveau et vos objectifs. Toutes commencent par un test de niveau gratuit.' : 'Eight options to learn at your own pace, based on your age, level and goals. All of them start with a free level test.'}
+    crumbs={[{ label: tr.nav.courses }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--red" href={route('test', lang)}>{tr.cta.freeTest}</a>
+      <a class="btn btn--wa" href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">{tr.cta.whatsapp}</a>
+    </div>
+  </PageHero>
+
+  <section class="programs" aria-labelledby="toutes">
+    <div class="container">
+      <h2 class="sr-only" id="toutes">{tr.nav.allCourses}</h2>
+      <div class="programs__grid">
+        {formations.map((f) => <FormationCard lang={lang} formation={f} />)}
+      </div>
+    </div>
+  </section>
+
+  <Modes lang={lang} />
+
+  <CtaFinal
+    lang={lang}
+    title={fr ? 'Vous hésitez entre plusieurs formations ?' : 'Not sure which course to choose?'}
+    text={fr ? 'Faites le test de niveau gratuit ou écrivez-nous : nous vous conseillons la formule la plus adaptée.' : 'Take the free level test or message us: we will recommend the best option for you.'}
+  />
+</Base>

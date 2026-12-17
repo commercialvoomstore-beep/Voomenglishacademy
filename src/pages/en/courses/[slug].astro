@@ -1,0 +1,10 @@
+---
+import View from '../../../views/Course.astro';
+import { formations } from '../../../data/formations';
+
+export function getStaticPaths() {
+  return formations.map((item) => ({ params: { slug: item.slug.en }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<View lang="en" formation={item} />

@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import LeadForm from './LeadForm.astro';
+import { route, t, type Lang } from '../i18n/ui';
+import { site, whatsappLink } from '../config/site';
+
+interface Props { lang: Lang; title: string; text: string; withForm?: boolean }
+const { lang, title, text, withForm = false } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+---
+<section class:list={['cta-band', { 'cta-band--form': withForm }]} aria-labelledby="cta-final">
+  <div class="container cta-band__inner">
+    <div>
+      <p class="kicker kicker--light">{fr ? 'Rejoignez-nous' : 'Join us'}</p>
+      <h2 class="cta-band__title" id="cta-final">{title}</h2>
+      <p class="cta-band__text">{text}</p>
+      {withForm && (
+        <ul class="contact-lines">
+          <li><span>{tr.labels.whatsapp}</span><a href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">{site.phoneDisplay}</a></li>
+          <li><span>{tr.labels.phone}</span><a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a></li>
+          <li><span>{tr.labels.address}</span><a href={route('contact', lang)}>{site.address.district}, {site.address.city}</a></li>
+        </ul>
+      )}
+    </div>
+    {withForm ? (
+      <LeadForm
+        lang={lang}
+        kind="quick"
+        id="f-cta"
+        title={fr ? 'Inscription rapide' : 'Quick enrolment'}
+        intro={fr ? 'Laissez vos coordonnées : nous vous rappelons pour organiser votre test de niveau gratuit.' : 'Leave your details: we will call you back to arrange your free level test.'}
+      />
+    ) : (
+      <div class="btn-row">
+        <a class="btn btn--red" href={route('test', lang)}>{tr.cta.freeTest} <Icon name="play-circle" class="btn__icon" /></a>
+        <a class="btn btn--light" href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">{tr.cta.whatsapp}</a>
+      </div>
+    )}
+  </div>
+</section>
