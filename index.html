@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voom English Academy | Cours d'anglais et certifications</title>
+  <meta name="description" content="Voom English Academy : cours d'anglais intensifs, en ligne, en cabinet ou à domicile, et préparation aux certifications internationales.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Icônes : formes simples, et icônes Tabler (licence MIT, tabler.io). -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 100 100">
+    <path fill="#e83745" d="M72 2c30 18 32 74-20 97c34-22 38-62 20-97z"/>
+    <circle cx="46" cy="54" r="40" fill="#1d4080" stroke="#fff" stroke-width="3"/>
+    <path fill="#fff" d="M20 33h15l11 28 18-33h11L51 77H41z"/>
+  </symbol>
+  <symbol id="i-play-circle" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM10 7.5v9l7-4.5z"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M7 4v16a1 1 0 0 0 1.5.85l13-8a1 1 0 0 0 0-1.7l-13-8A1 1 0 0 0 7 4z"/>
+  </symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/>
+  </symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/>
+  </symbol>
+  <symbol id="i-caret-down" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M7 10h10l-5 6z"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="i-reader" viewBox="0 0 64 64">
+    <circle cx="32" cy="13" r="9" fill="currentColor"/>
+    <path fill="currentColor" d="M17 40c0-10 6-16 15-16s15 6 15 16z"/>
+    <path fill="currentColor" d="M5 37l25 8v17L5 55zM59 37l-25 8v17l25-7z"/>
+  </symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3-5a9 9 0 0 0 6-8a3 3 0 0 0-3-3a9 9 0 0 0-8 6a6 6 0 0 0-5 3"/>
+      <path d="M7 14a6 6 0 0 0-3 6a6 6 0 0 0 6-3"/>
+      <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/>
+      <path d="M16.5 4.5l3 3M2.5 17.5l-1.5 1.5M5 21l-1.5 1.5M1.5 21.5l-1 1"/>
+    </g>
+  </symbol>
+  <symbol id="i-cert-doc" viewBox="0 0 64 64">
+    <path fill="currentColor" d="M4 4h40v56H4z"/>
+    <path fill="var(--icon-accent, #f0bd01)" d="M10 14h22v3H10zM10 22h28v3H10zM10 30h28v3H10zM10 38h22v3H10zM19 50h10v3H19z"/>
+    <circle cx="50" cy="14" r="10" fill="currentColor" stroke="var(--icon-accent, #f0bd01)" stroke-width="2"/>
+    <circle cx="50" cy="14" r="5" fill="var(--icon-accent, #f0bd01)"/>
+    <path fill="currentColor" d="M44 22h12v16l-6-4-6 4z"/>
+  </symbol>
+  <symbol id="i-diploma" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>
+      <path d="M13 17.5v4.5l2-1.5 2 1.5v-4.5"/>
+      <path d="M10 19H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h11l4 4v6.5"/>
+      <path d="M6 6h8M6 9h10M6 12h4M6 15h3"/>
+    </g>
+  </symbol>
+  <symbol id="i-graduate" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 4.5L12 1 3 4.5 12 8l9-3.5v4"/>
+      <path d="M7 6.2V9a5 5 0 0 0 10 0V6.2"/>
+      <path d="M8.5 10.5h3M12.5 10.5h3"/>
+      <circle cx="10" cy="10.6" r="1.4"/>
+      <circle cx="14" cy="10.6" r="1.4"/>
+      <path d="M4 23v-1.5A5.5 5.5 0 0 1 9.5 16h5a5.5 5.5 0 0 1 5.5 5.5V23"/>
+      <path d="M10 16l2 3 2-3"/>
+    </g>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 2v20H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+      <path d="M8 2v20"/>
+      <path d="M11 2v8l2-1.5 2 1.5V2"/>
+    </g>
+  </symbol>
+  <symbol id="i-coaches" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7.5" cy="5" r="3"/>
+      <circle cx="16.5" cy="5" r="3"/>
+      <path d="M2 22v-7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v7"/>
+      <path d="M11 22v-7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v7"/>
+      <path d="M5 22v-5M10 22v-5M14 22v-5M19 22v-5"/>
+      <path d="M7.5 11v3l-1 1.5M16.5 11l-1.5 3h3z"/>
+    </g>
+  </symbol>
+  <symbol id="i-quote-open" viewBox="0 0 52 40">
+    <path fill="currentColor" d="M11 21a10 10 0 1 1-1 19.95C4 40.5 1 35 1 29 1 16 8 6 20 1l2 4C15 9 11.5 14.5 11 21zM38 21a10 10 0 1 1-1 19.95C31 40.5 28 35 28 29c0-13 7-23 19-28l2 4c-7 4-10.5 9.5-11 16z"/>
+  </symbol>
+  <symbol id="i-help" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11" fill="currentColor"/>
+    <path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M9.2 9.3a3 3 0 1 1 3.8 2.9c-.7.3-1 .8-1 1.6v.4"/>
+    <circle cx="12" cy="17.6" r="1.3" fill="#fff"/>
+  </symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <path d="M3 7l9 6 9-6M3 17l6-5M21 17l-6-5"/>
+    </g>
+  </symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M19 2a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-4v-7.5h2.6l.4-3H15V9.6c0-.9.3-1.5 1.5-1.5H18V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H9.5v3H12V22H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z"/>
+  </symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3.5 8.5h4V21h-4zM5.5 2.5a2.3 2.3 0 1 1 0 4.6a2.3 2.3 0 0 1 0-4.6zM10 8.5h3.8v1.7h.1c.5-1 1.8-2 3.8-2c4 0 4.8 2.6 4.8 6.1V21h-4v-6c0-1.4 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H10z"/>
+  </symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M16 3a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2H8a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3zm-4 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4a2 2 0 0 0 0-4zm4.6-3.6a1 1 0 1 1 0 2a1 1 0 0 1 0-2z"/>
+  </symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M18 4a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5zM9.5 8.5v7l6-3.5z"/>
+  </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M18.5 4.4A10 10 0 0 1 8.1 21.2l-.2-.1-4.8.9a1 1 0 0 1-1.1-1.4l1.4-3.3A10 10 0 0 1 18.5 4.4zM9.5 7.5A1.5 1.5 0 0 0 8 9v1a6 6 0 0 0 6 6h1a1.5 1.5 0 0 0 0-3h-1a1.5 1.5 0 0 0-1.3.8 4 4 0 0 1-2.4-2.4A1.5 1.5 0 0 0 11 10V9a1.5 1.5 0 0 0-1.5-1.5z"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<!-- En-tête -->
+<header class="site-header" id="haut">
+  <div class="container site-header__inner">
+    <a class="logo logo--row" href="#accueil" aria-label="Voom English Academy, accueil">
+      <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="logo__text"><b>Voom</b> English Academy</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+
+    <nav class="main-nav" id="menu-principal" aria-label="Menu principal">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#apprendre">Nos cours</a></li>
+        <li><a href="#formations">Formations</a></li>
+        <li><a href="#temoignages">Témoignages</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="main-nav__actions">
+        <button class="btn btn--red btn--sm" type="button" data-modal-open="login">Connexion</button>
+        <button class="btn btn--blue btn--sm" type="button" data-modal-open="signup">S'inscrire</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- Slider d'accueil -->
+  <section class="hero" id="accueil" aria-roledescription="carrousel" aria-label="À la une">
+    <div class="hero__slides">
+      <div class="hero__slide is-active" role="group" aria-roledescription="diapositive" aria-label="1 sur 2">
+        <div class="container">
+          <div class="hero__content">
+            <p class="hero__kicker">Voom English Academy</p>
+            <h1 class="hero__title">Parlez anglais<br>avec confiance</h1>
+            <p class="hero__text">Cours intensifs, coaching personnalisé et préparation aux certifications internationales, en cabinet, à domicile ou en ligne.</p>
+            <a class="btn btn--red" href="#a-propos">Savoir plus <svg class="btn__icon" aria-hidden="true"><use href="#i-play-circle"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__slide" role="group" aria-roledescription="diapositive" aria-label="2 sur 2">
+        <div class="container">
+          <div class="hero__content">
+            <p class="hero__kicker">Certifications internationales</p>
+            <h2 class="hero__title">Préparez TOEIC,<br>TOEFL et IELTS</h2>
+            <p class="hero__text">Des programmes ciblés et des examens blancs pour obtenir le score dont vous avez besoin.</p>
+            <a class="btn btn--red" href="#formations">Savoir plus <svg class="btn__icon" aria-hidden="true"><use href="#i-play-circle"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__dots" role="tablist" aria-label="Choisir une diapositive">
+      <button class="hero__dot is-active" type="button" role="tab" aria-selected="true" aria-label="Diapositive 1"></button>
+      <button class="hero__dot" type="button" role="tab" aria-selected="false" aria-label="Diapositive 2"></button>
+    </div>
+  </section>
+
+  <!-- Cartes : cours intensifs, niveau, certification -->
+  <section class="features" aria-label="Nos points forts">
+    <div class="container features__grid">
+      <article class="feature feature--red">
+        <svg class="feature__icon" aria-hidden="true"><use href="#i-reader"/></svg>
+        <div class="feature__body">
+          <h3 class="feature__title">Cours intensifs</h3>
+          <p>Apprendre de manière accélérée sur une courte période et développer vos compétences linguistiques à des fins professionnelles.</p>
+        </div>
+        <a class="feature__more" href="#apprendre" aria-label="En savoir plus sur les cours intensifs">
+          <svg aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+      </article>
+      <article class="feature feature--blue">
+        <svg class="feature__icon feature__icon--rocket" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <div class="feature__body">
+          <h3 class="feature__title">Boostez votre niveau d'anglais</h3>
+          <p>Passez à une autre étape de votre carrière grâce à la langue anglaise.</p>
+        </div>
+        <a class="feature__more" href="#formations" aria-label="En savoir plus sur nos formations">
+          <svg aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+      </article>
+      <article class="feature feature--yellow">
+        <svg class="feature__icon" aria-hidden="true"><use href="#i-cert-doc"/></svg>
+        <div class="feature__body">
+          <h3 class="feature__title">Certification</h3>
+          <p>Préparez vos certifications avec nous, c'est s'ouvrir aux opportunités du monde.</p>
+        </div>
+        <a class="feature__more" href="#a-propos" aria-label="En savoir plus sur la certification">
+          <svg aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Cabinet de formation -->
+  <section class="about" id="a-propos">
+    <div class="container about__grid">
+      <div class="about__media">
+        <img src="assets/img/certification.jpg" width="457" height="305" alt="Deux formateurs de Voom English Academy en tenue professionnelle">
+        <button class="play-btn" type="button" data-modal-open="video" aria-label="Lire la vidéo de présentation">
+          <svg aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+      </div>
+      <div class="about__text">
+        <p class="kicker">Cabinet de formation agréé</p>
+        <h2 class="about__title">Certification</h2>
+        <p>Voom English Academy est un cabinet de langue agréé de l'État spécialisé dans l'enseignement de la langue anglaise pour particuliers et entreprises avec certification en fin de formation.</p>
+        <div class="link-line">
+          <a class="link-more" href="#formations">Savoir plus <svg aria-hidden="true"><use href="#i-play-circle"/></svg></a>
+          <span class="link-line__rule" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bandeau d'appel à l'action -->
+  <section class="cta-band" aria-label="Inscription">
+    <div class="container cta-band__inner">
+      <div>
+        <p class="kicker kicker--light">Rejoignez-nous</p>
+        <h2 class="cta-band__title">Testez votre niveau d'anglais</h2>
+      </div>
+      <button class="btn btn--red" type="button" data-modal-open="signup">Je m'inscris <svg class="btn__icon" aria-hidden="true"><use href="#i-play-circle"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Comment voulez-vous apprendre ? -->
+  <section class="learn" id="apprendre">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">Suivez les cours selon votre convenance</p>
+        <h2 class="section-title">Comment voulez-vous apprendre ?</h2>
+      </header>
+      <div class="learn__grid">
+        <a class="mode mode--red" href="#formations">
+          <img src="assets/img/cours-en-ligne.jpg" width="360" height="202" alt="" loading="lazy">
+          <span class="mode__body">
+            <span class="mode__title">Cours en ligne</span>
+            <span class="mode__text">Chez vous, apprenez via e-learning par visio conférence.</span>
+          </span>
+          <svg class="mode__play" aria-hidden="true"><use href="#i-play-circle"/></svg>
+        </a>
+        <a class="mode mode--navy" href="#formations">
+          <img src="assets/img/cours-cabinet.jpg" width="360" height="202" alt="" loading="lazy">
+          <span class="mode__body">
+            <span class="mode__title">Cours aux cabinets</span>
+            <span class="mode__text">Des solutions personnalisées avec des locuteurs natifs.</span>
+          </span>
+          <svg class="mode__play" aria-hidden="true"><use href="#i-play-circle"/></svg>
+        </a>
+        <a class="mode mode--blue" href="#formations">
+          <img src="assets/img/cours-domicile.jpg" width="360" height="202" alt="" loading="lazy">
+          <span class="mode__body">
+            <span class="mode__title">Cours à domicile</span>
+            <span class="mode__text">Décidez des jours qui correspondent à vos calendriers.</span>
+          </span>
+          <svg class="mode__play" aria-hidden="true"><use href="#i-play-circle"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi nous choisir -->
+  <section class="stats" aria-labelledby="titre-stats">
+    <div class="container">
+      <header class="section-head section-head--light">
+        <p class="kicker kicker--light">Les chiffres le disent</p>
+        <h2 class="section-title" id="titre-stats">Pourquoi nous choisir</h2>
+      </header>
+      <ul class="stats__grid">
+        <li class="stat">
+          <svg class="stat__icon" aria-hidden="true"><use href="#i-diploma"/></svg>
+          <span class="stat__value"><span data-count="100">100</span>+</span>
+          <span class="stat__label">Modules de cours</span>
+        </li>
+        <li class="stat">
+          <svg class="stat__icon" aria-hidden="true"><use href="#i-graduate"/></svg>
+          <span class="stat__value"><span data-count="3000">3000</span>+</span>
+          <span class="stat__label">Participations</span>
+        </li>
+        <li class="stat">
+          <svg class="stat__icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="stat__value"><span data-count="100">100</span>%</span>
+          <span class="stat__label">Satisfaction</span>
+        </li>
+        <li class="stat">
+          <svg class="stat__icon" aria-hidden="true"><use href="#i-coaches"/></svg>
+          <span class="stat__value"><span data-count="75">75</span>+</span>
+          <span class="stat__label">Coachs</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Nos formations -->
+  <section class="programs" id="formations">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">Des programmes adaptés à vos objectifs</p>
+        <h2 class="section-title">Nos formations</h2>
+      </header>
+      <div class="programs__grid">
+        <article class="program program--red">
+          <h3 class="program__title">Anglais général</h3>
+          <p>Grammaire, vocabulaire et conversation, du niveau débutant au niveau avancé.</p>
+        </article>
+        <article class="program program--blue">
+          <h3 class="program__title">Anglais professionnel</h3>
+          <p>Réunions, présentations, négociation et écrits professionnels en anglais.</p>
+        </article>
+        <article class="program program--yellow">
+          <h3 class="program__title">Préparation aux examens</h3>
+          <p>TOEIC, TOEFL et IELTS avec des examens blancs et un suivi individuel.</p>
+        </article>
+        <article class="program program--navy">
+          <h3 class="program__title">Entreprises</h3>
+          <p>Des formations sur mesure pour vos équipes, dans vos locaux ou en ligne.</p>
+        </article>
+      </div>
+      <div class="link-line link-line--center">
+        <span class="link-line__rule" aria-hidden="true"></span>
+        <a class="link-more" href="#contact">Plus d'infos <svg aria-hidden="true"><use href="#i-play-circle"/></svg></a>
+        <span class="link-line__rule" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <!-- Exemples d'avis : remplacez les textes, prénoms et initiales par les avis réels de vos élèves. -->
+  <section class="testimonials" id="temoignages" aria-labelledby="titre-temoignages">
+    <div class="container testimonials__inner">
+      <svg class="testimonials__quote testimonials__quote--open" aria-hidden="true"><use href="#i-quote-open"/></svg>
+      <h2 class="testimonials__title" id="titre-temoignages">Témoignages</h2>
+
+      <div class="testimonials__viewport">
+        <div class="testimonials__track">
+          <figure class="testimonial">
+            <blockquote class="testimonial__text">Quand j'ai commencé à Voom, mon premier objectif était de parler très couramment et d'améliorer mon écoute en anglais. Le cabinet m'aide à changer mes habitudes et maintenant, je suis plus à l'aise en réunion comme au téléphone avec nos partenaires.</blockquote>
+            <figcaption class="testimonial__name">Marcy</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote class="testimonial__text">J'ai découvert Voom par une amie. Les cours à domicile s'adaptent à mon emploi du temps et mon coach prépare chaque séance selon mes besoins. Trois mois plus tard, j'ai réussi mon entretien d'embauche en anglais.</blockquote>
+            <figcaption class="testimonial__name">Awa</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote class="testimonial__text">La préparation au TOEIC était très structurée : examens blancs, corrections détaillées et conseils pratiques. J'ai gagné plus de 200 points par rapport à mon premier test.</blockquote>
+            <figcaption class="testimonial__name">Jean-Marc</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote class="testimonial__text">Les cours en ligne sont aussi vivants qu'en salle. Je peux suivre mes séances depuis le bureau et revoir les supports quand je veux.</blockquote>
+            <figcaption class="testimonial__name">Fatou</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote class="testimonial__text">Notre entreprise a formé toute l'équipe commerciale. Le programme était adapté à notre secteur et les progrès sont visibles dans nos échanges avec les clients.</blockquote>
+            <figcaption class="testimonial__name">Serge</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote class="testimonial__text">Je n'osais pas parler anglais. Grâce aux coachs, j'ai pris confiance et je participe maintenant aux conversations sans stress.</blockquote>
+            <figcaption class="testimonial__name">Christelle</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="testimonials__avatars" role="tablist" aria-label="Choisir un témoignage">
+        <button class="avatar" type="button" role="tab" style="--avatar:#1d4080" aria-label="Témoignage de Marcy">M</button>
+        <button class="avatar" type="button" role="tab" style="--avatar:#2b97e9" aria-label="Témoignage d'Awa">A</button>
+        <button class="avatar" type="button" role="tab" style="--avatar:#f0bd01" aria-label="Témoignage de Jean-Marc">JM</button>
+        <button class="avatar" type="button" role="tab" style="--avatar:#1f74b2" aria-label="Témoignage de Fatou">F</button>
+        <button class="avatar" type="button" role="tab" style="--avatar:#5b6b7d" aria-label="Témoignage de Serge">S</button>
+        <button class="avatar" type="button" role="tab" style="--avatar:#274374" aria-label="Témoignage de Christelle">C</button>
+      </div>
+
+      <svg class="testimonials__quote testimonials__quote--close" aria-hidden="true"><use href="#i-quote-open"/></svg>
+    </div>
+  </section>
+
+  <!-- Partenaires : remplacez chaque bloc 162x42 par le logo d'un partenaire. -->
+  <section class="partners" aria-label="Nos partenaires">
+    <ul class="container partners__grid">
+      <li class="partner">162x42</li>
+      <li class="partner">162x42</li>
+      <li class="partner">162x42</li>
+      <li class="partner">162x42</li>
+      <li class="partner">162x42</li>
+      <li class="partner">162x42</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- Pied de page -->
+<footer class="site-footer" id="contact">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Suivez-nous</h2>
+      <ul class="socials">
+        <li><a href="#" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="#" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="#" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Newsletter</h2>
+      <form class="newsletter" novalidate>
+        <label class="sr-only" for="newsletter-email">Adresse e-mail</label>
+        <input id="newsletter-email" name="email" type="email" placeholder="Entrez votre adresse e-mail" autocomplete="email" required>
+        <button type="submit" aria-label="S'abonner à la newsletter"><svg aria-hidden="true"><use href="#i-mail"/></svg></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="site-footer__col site-footer__legal">
+      <p class="site-footer__links"><a href="#">CGV</a> <span aria-hidden="true">|</span> <a href="#">Confidentialité</a></p>
+      <p>&copy; <span data-year>2026</span> <b>Voom English Academy</b>. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" type="button" aria-label="Revenir en haut de la page">
+  <svg aria-hidden="true"><use href="#i-chevron-up"/></svg>
+</button>
+
+<!-- Fenêtre : connexion -->
+<div class="modal" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="titre-login" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel modal__panel--sm">
+    <button class="modal__close" type="button" data-modal-close aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="modal__title" id="titre-login">Connexion</h2>
+    <form class="modal__body auth-form" data-form="login" novalidate>
+      <div class="logo logo--stack">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="logo__text"><b>Voom</b> English Academy</span>
+      </div>
+      <div class="field">
+        <label class="sr-only" for="login-email">Adresse e-mail</label>
+        <input id="login-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label class="sr-only" for="login-password">Mot de passe</label>
+        <input id="login-password" name="password" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+      </div>
+      <div class="auth-form__actions">
+        <button class="btn btn--red" type="submit">Connexion <svg class="btn__icon" aria-hidden="true"><use href="#i-play-circle"/></svg></button>
+        <span class="auth-form__or">ou</span>
+        <button class="btn btn--blue" type="button" data-modal-open="signup">S'inscrire <svg class="btn__icon" aria-hidden="true"><use href="#i-play-circle"/></svg></button>
+      </div>
+      <div class="auth-form__extra">
+        <label class="check"><input type="checkbox" name="remember"><span class="check__box" aria-hidden="true"></span>Se souvenir de moi</label>
+        <button class="help-link" type="button" data-modal-open="forgot"><svg aria-hidden="true"><use href="#i-help"/></svg>Mot de passe oublié</button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="modal__footer">
+      <a href="#" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+      <a href="#" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- Fenêtre : inscription -->
+<div class="modal" id="modal-signup" role="dialog" aria-modal="true" aria-labelledby="titre-signup" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel modal__panel--lg">
+    <button class="modal__close" type="button" data-modal-close aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="modal__title" id="titre-signup">Je m'inscris</h2>
+    <form class="modal__body auth-form" data-form="signup" novalidate>
+      <div class="logo logo--stack logo--lg">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="logo__text"><b>Voom</b> English Academy</span>
+      </div>
+      <div class="auth-form__grid">
+        <div class="field">
+          <label class="sr-only" for="signup-nom">Nom</label>
+          <input id="signup-nom" name="nom" type="text" placeholder="Nom" autocomplete="family-name" required>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="signup-prenom">Prénom</label>
+          <input id="signup-prenom" name="prenom" type="text" placeholder="Prénom" autocomplete="given-name" required>
+        </div>
+        <div class="field field--select">
+          <label class="sr-only" for="signup-sexe">Sexe</label>
+          <select id="signup-sexe" name="sexe" required>
+            <option value="" selected disabled>Sexe</option>
+            <option value="F">Femme</option>
+            <option value="M">Homme</option>
+          </select>
+          <svg class="field__caret" aria-hidden="true"><use href="#i-caret-down"/></svg>
+        </div>
+        <div class="field field--date">
+          <input id="signup-naissance" name="naissance" type="date" autocomplete="bday" required>
+          <label class="field__hint" for="signup-naissance">Date de naissance</label>
+        </div>
+        <div class="field field--phone">
+          <div class="phone">
+            <button class="phone__country" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Indicatif du pays">
+              <span class="flag" data-flag="ci"></span>
+              <span class="phone__code">+225</span>
+              <svg aria-hidden="true"><use href="#i-caret-down"/></svg>
+            </button>
+            <ul class="phone__list" role="listbox" aria-label="Pays" hidden>
+              <li role="option" data-flag="ci" data-code="+225" data-example="01 23 45 67 89" aria-selected="true"><span class="flag" data-flag="ci"></span>Côte d'Ivoire <em>+225</em></li>
+              <li role="option" data-flag="sn" data-code="+221" data-example="70 123 45 67"><span class="flag" data-flag="sn"></span>Sénégal <em>+221</em></li>
+              <li role="option" data-flag="ml" data-code="+223" data-example="65 01 23 45"><span class="flag" data-flag="ml"></span>Mali <em>+223</em></li>
+              <li role="option" data-flag="gn" data-code="+224" data-example="601 12 34 56"><span class="flag" data-flag="gn"></span>Guinée <em>+224</em></li>
+              <li role="option" data-flag="cm" data-code="+237" data-example="6 71 23 45 67"><span class="flag" data-flag="cm"></span>Cameroun <em>+237</em></li>
+              <li role="option" data-flag="fr" data-code="+33" data-example="6 12 34 56 78"><span class="flag" data-flag="fr"></span>France <em>+33</em></li>
+              <li role="option" data-flag="be" data-code="+32" data-example="470 12 34 56"><span class="flag" data-flag="be"></span>Belgique <em>+32</em></li>
+            </ul>
+            <input type="hidden" name="indicatif" value="+225">
+            <label class="sr-only" for="signup-tel">Numéro de téléphone</label>
+            <input id="signup-tel" name="telephone" type="tel" placeholder="01 23 45 67 89" autocomplete="tel-national" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="signup-email">Adresse e-mail</label>
+          <input id="signup-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="signup-password">Mot de passe</label>
+          <input id="signup-password" name="password" type="password" placeholder="Mot de passe" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="signup-password2">Confirmer le mot de passe</label>
+          <input id="signup-password2" name="password2" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password" required>
+        </div>
+      </div>
+      <button class="btn btn--red" type="submit">S'inscrire maintenant <svg class="btn__icon" aria-hidden="true"><use href="#i-play-circle"/></svg></button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <button class="help-link help-link--block" type="button" data-modal-open="login"><svg aria-hidden="true"><use href="#i-help"/></svg>J'ai déjà un compte</button>
+    </form>
+  </div>
+</div>
+
+<!-- Fenêtre : mot de passe oublié -->
+<div class="modal" id="modal-forgot" role="dialog" aria-modal="true" aria-labelledby="titre-forgot" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel modal__panel--sm">
+    <button class="modal__close" type="button" data-modal-close aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="modal__title" id="titre-forgot">Mot de passe oublié</h2>
+    <form class="modal__body auth-form" data-form="forgot" novalidate>
+      <p class="auth-form__intro">Entrez votre adresse e-mail. Nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+      <div class="field">
+        <label class="sr-only" for="forgot-email">Adresse e-mail</label>
+        <input id="forgot-email" name="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+      </div>
+      <div class="auth-form__actions">
+        <button class="btn btn--red" type="submit">Envoyer <svg class="btn__icon" aria-hidden="true"><use href="#i-play-circle"/></svg></button>
+        <button class="help-link" type="button" data-modal-open="login">Retour à la connexion</button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Fenêtre : vidéo. Mettez l'adresse d'intégration (par exemple https://www.youtube.com/embed/ID) dans data-video. -->
+<div class="modal modal--video" id="modal-video" role="dialog" aria-modal="true" aria-label="Vidéo de présentation" data-video="" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel modal__panel--video">
+    <button class="modal__close modal__close--light" type="button" data-modal-close aria-label="Fermer"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="video-frame"><p class="video-frame__empty">La vidéo de présentation arrive bientôt.</p></div>
+  </div>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
