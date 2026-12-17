@@ -210,7 +210,8 @@ svg { display: block; }
 .avatar.is-active::before { opacity: 1; }
 
 /* Pied de page */
-.site-footer { background: var(--steel); color: #fff; padding: 40px 0; }
+/* Bande blanche vide au-dessus du pied de page (hauteur de l'ancien bloc partenaires). */
+.site-footer { background: var(--steel); color: #fff; padding: 40px 0; margin-top: 162px; }
 .site-footer__grid { display: grid; grid-template-columns: 341fr 390fr 409fr; }
 .site-footer__col { padding: 22px 0 18px 48px; }
 .site-footer__col:first-child { padding-left: 0; }
