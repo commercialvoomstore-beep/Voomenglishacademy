@@ -42,6 +42,10 @@ export const icons: Record<string, { viewBox: string; body: string }> = {
     viewBox: '0 0 24 24',
     body: '<path fill="currentColor" d="M18.5 4.4A10 10 0 0 1 8.1 21.2l-.2-.1-4.8.9a1 1 0 0 1-1.1-1.4l1.4-3.3A10 10 0 0 1 18.5 4.4zM9.5 7.5A1.5 1.5 0 0 0 8 9v1a6 6 0 0 0 6 6h1a1.5 1.5 0 0 0 0-3h-1a1.5 1.5 0 0 0-1.3.8 4 4 0 0 1-2.4-2.4A1.5 1.5 0 0 0 11 10V9a1.5 1.5 0 0 0-1.5-1.5z"/>',
   },
+  mail: {
+    viewBox: '0 0 24 24',
+    body: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l9 6 9-6M3 17l6-5M21 17l-6-5"/></g>',
+  },
   facebook: {
     viewBox: '0 0 24 24',
     body: '<path fill="currentColor" d="M19 2a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-4v-7.5h2.6l.4-3H15V9.6c0-.9.3-1.5 1.5-1.5H18V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H9.5v3H12V22H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z"/>',

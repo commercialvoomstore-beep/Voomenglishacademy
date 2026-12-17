@@ -1,58 +1,69 @@
 ---
 import Icon from './Icon.astro';
-import { formations, courseHref } from '../data/formations';
-import { route, t, type Lang, type RouteKey } from '../i18n/ui';
-import { site, whatsappLink } from '../config/site';
+import { route, t, type Lang } from '../i18n/ui';
+import { site } from '../config/site';
 
 interface Props { lang: Lang; switchHref: string }
 const { lang, switchHref } = Astro.props;
 const tr = t(lang);
-const links: RouteKey[] = ['test', 'pricing', 'about', 'blog', 'contact'];
-const socials = Object.entries(site.socials).filter(([, url]) => url);
-const address = [site.address.street, site.address.district, site.address.city].filter(Boolean).join(', ');
+// Un réseau sans adresse dans config/site.ts reste visible, mais sans lien.
+const socials = Object.entries(site.socials);
+const address = [site.address.street, site.address.district, site.address.city, site.address.country].filter(Boolean).join(', ');
 const other = lang === 'fr' ? 'en' : 'fr';
 ---
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__col">
-      <h2 class="site-footer__title">{tr.footer.contact}</h2>
-      <ul class="site-footer__list">
-        <li><span>{tr.labels.whatsapp}</span><a href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">{site.phoneDisplay}</a></li>
-        <li><span>{tr.labels.phone}</span><a href={`tel:${site.phoneLink}`}>{site.phoneDisplay}</a></li>
-        {site.email && <li><span>{tr.labels.email}</span><a href={`mailto:${site.email}`}>{site.email}</a></li>}
-        <li><span>{tr.labels.address}</span>{address}, {site.address.country}</li>
-        <li><span>{tr.labels.hours}</span>{site.hours[lang].map((line, i) => <>{i > 0 && <br />}{line}</>)}</li>
+      <h2 class="site-footer__title">{tr.footer.follow}</h2>
+      <ul class="socials">
+        {socials.map(([name, url]) => url
+          ? <li><a href={url} target="_blank" rel="noopener" aria-label={name}><Icon name={name} /></a></li>
+          : <li aria-hidden="true"><span><Icon name={name} /></span></li>)}
       </ul>
-      {socials.length > 0 && (
-        <ul class="socials" aria-label={tr.footer.follow}>
-          {socials.map(([name, url]) => (
-            <li><a href={url} target="_blank" rel="noopener" aria-label={name}><Icon name={name} /></a></li>
-          ))}
-        </ul>
-      )}
     </div>
 
-    <nav class="site-footer__col" aria-labelledby="footer-courses">
-      <h2 class="site-footer__title" id="footer-courses">{tr.footer.courses}</h2>
-      <ul class="site-footer__list">
-        {formations.map((f) => <li><a href={courseHref(f, lang)}>{f.title[lang]}</a></li>)}
-      </ul>
-    </nav>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">{tr.footer.newsletter}</h2>
+      <form class="newsletter" novalidate data-newsletter data-wa-intro={tr.footer.newsletterWa} data-msg-ok={tr.footer.newsletterOk} data-msg-error={tr.footer.newsletterError}>
+        <label class="sr-only" for="newsletter-email">{tr.labels.email}</label>
+        <input id="newsletter-email" name="email" type="email" placeholder={tr.footer.newsletterPlaceholder} autocomplete="email" required />
+        <button type="submit" aria-label={tr.footer.newsletterSubmit}><Icon name="mail" /></button>
+        <p class="newsletter__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
 
-    <nav class="site-footer__col" aria-labelledby="footer-links">
-      <h2 class="site-footer__title" id="footer-links">{tr.footer.links}</h2>
-      <ul class="site-footer__list">
-        {links.map((key) => <li><a href={route(key, lang)}>{tr.nav[key]}</a></li>)}
-        <li><a href={route('privacy', lang)}>{tr.footer.privacy}</a></li>
-      </ul>
-    </nav>
-  </div>
-
-  <div class="container site-footer__legal">
-    <p>&copy; {new Date().getFullYear()} <b>VEA – Voomenglish Academy</b>. {tr.footer.rights}</p>
-    <p class="site-footer__links">
-      <a href={route('privacy', lang)}>{tr.footer.privacy}</a>
-      <a href={switchHref} hreflang={other} lang={other}>{tr.switchTo}</a>
-    </p>
+    <div class="site-footer__col site-footer__legal">
+      <p class="site-footer__links">
+        <a href={route('privacy', lang)}>{tr.footer.privacy}</a>
+        <span aria-hidden="true">|</span>
+        <a href={switchHref} hreflang={other} lang={other}>{tr.switchTo}</a>
+      </p>
+      <p>&copy; {new Date().getFullYear()} <b>VEA – Voomenglish Academy</b>. {tr.footer.rights}</p>
+      <p>{address}</p>
+    </div>
   </div>
 </footer>
+
+<script>
+  // Sans base de données pour la newsletter, l'inscription part par WhatsApp, comme les autres formulaires sans Supabase.
+  import { whatsappLink } from '../config/site';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-newsletter]').forEach((form) => {
+    const input = form.elements.namedItem('email') as HTMLInputElement;
+    const status = form.querySelector<HTMLElement>('.newsletter__status')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      input.value = input.value.trim();
+      const ok = input.checkValidity();
+      input.setAttribute('aria-invalid', String(!ok));
+      status.classList.toggle('is-error', !ok);
+      status.textContent = ok ? form.dataset.msgOk! : form.dataset.msgError!;
+      if (!ok) {
+        input.focus();
+        return;
+      }
+      // Appel direct dans le gestionnaire de l'événement, sinon le navigateur bloque la nouvelle fenêtre.
+      window.open(whatsappLink(`${form.dataset.waIntro} ${input.value}`), '_blank', 'noopener');
+    });
+  });
+</script>
