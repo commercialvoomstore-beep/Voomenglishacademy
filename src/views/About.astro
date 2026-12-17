@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { mission, vision, values, team, method } from '../data/about';
-import { alternatesFor, href, t, type Lang } from '../i18n/ui';
+import { alternatesFor, t, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -29,20 +29,11 @@ const colors = ['red', 'blue', 'yellow', 'navy'];
 
   <section class="about" aria-labelledby="mission">
     <div class="container about__grid">
-      <div class="about__media">
-        <img
-          src={href('images/anglais-pour-tous-960.webp')}
-          srcset={[640, 960, 1280].map((w) => `${href(`images/anglais-pour-tous-${w}.webp`)} ${w}w`).join(', ')}
-          sizes="(min-width: 1200px) 457px, (min-width: 992px) 40vw, calc(100vw - 30px)"
-          width="1672"
-          height="941"
-          alt={fr ? 'Anglais pour tous : groupe de jeunes femmes souriantes en cercle sous le ciel bleu' : 'English for everyone: a group of smiling young women in a circle under a blue sky'}
-          decoding="async"
-        />
-      </div>
-      <div class="about__text">
+      <div class="about__head">
         <p class="kicker">Voomenglish Academy</p>
         <h2 class="about__title" id="mission">{fr ? 'Notre mission' : 'Our mission'}</h2>
+      </div>
+      <div class="about__text">
         <p>{mission[lang]}</p>
         <h3>{fr ? 'Notre vision' : 'Our vision'}</h3>
         <p>{vision[lang]}</p>

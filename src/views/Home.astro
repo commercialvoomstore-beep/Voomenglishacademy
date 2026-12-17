@@ -7,7 +7,7 @@ import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { formations } from '../data/formations';
-import { heroSlides, reassurance, why, steps, faq } from '../data/home';
+import { hero, reassurance, why, steps, faq } from '../data/home';
 import { mission } from '../data/about';
 import { organizationLd } from '../data/schema';
 import { alternatesFor, href, route, t, type Lang } from '../i18n/ui';
@@ -23,10 +23,6 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q[lang], acceptedAnswer: { '@type': 'Answer', text: item.a[lang] } })),
 };
-const slideLinks = [
-  { href: route('test', lang), label: tr.cta.freeTest },
-  { href: route('courses', lang), label: tr.nav.allCourses },
-];
 // Couleur, icône et lien de chaque carte, dans l'ordre des engagements (data/home.ts).
 const featureStyle = [
   { color: 'red', icon: 'reader', link: route('about', lang) },
@@ -47,40 +43,52 @@ const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
   jsonLd={[organizationLd(lang), faqLd]}
 >
   <section class="hero" aria-roledescription={fr ? 'carrousel' : 'carousel'} aria-label={fr ? 'À la une' : 'Featured'} data-hero>
-    <img
-      class="hero__media"
-      src={href('images/hero-etudiante-1280.webp')}
-      srcset={[640, 960, 1280, 1672].map((w) => `${href(`images/hero-etudiante-${w}.webp`)} ${w}w`).join(', ')}
-      sizes="100vw"
-      width="1672"
-      height="941"
-      alt=""
-      fetchpriority="high"
-      decoding="async"
-    />
     <div class="hero__slides">
-      {heroSlides.map((slide, i) => {
-        const Title = i === 0 ? 'h1' : 'h2';
-        return (
-          <div class:list={['hero__slide', { 'is-active': i === 0 }]} role="group" aria-roledescription={fr ? 'diapositive' : 'slide'} aria-label={`${i + 1} / ${heroSlides.length}`}>
-            <div class="container">
-              <div class="hero__content">
-                <p class="hero__kicker">{slide.kicker[lang]}</p>
-                <Title class="hero__title">{slide.title[lang].map((line, j) => (j ? <><br />{line}</> : line))}</Title>
-                <p class="hero__text">{slide.text[lang]}</p>
-                <div class="btn-row">
-                  <a class="btn btn--red" href={slideLinks[i].href}>{slideLinks[i].label} <Icon name="play-circle" class="btn__icon" /></a>
-                  {i === 0 && <a class="btn btn--wa" href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">WhatsApp</a>}
-                </div>
-              </div>
+      <div class="hero__slide hero__slide--text is-active" role="group" aria-roledescription={fr ? 'diapositive' : 'slide'} aria-label="1 / 2">
+        <img
+          class="hero__media"
+          src={href('images/hero-etudiante-1280.webp')}
+          srcset={[640, 960, 1280, 1672].map((w) => `${href(`images/hero-etudiante-${w}.webp`)} ${w}w`).join(', ')}
+          sizes="100vw"
+          width="1672"
+          height="941"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="container">
+          <div class="hero__content">
+            <p class="hero__kicker">{hero.kicker[lang]}</p>
+            <h1 class="hero__title">{hero.title[lang].map((line, j) => (j ? <><br />{line}</> : line))}</h1>
+            <p class="hero__text">{hero.text[lang]}</p>
+            <div class="btn-row">
+              <a class="btn btn--red" href={route('test', lang)}>{tr.cta.freeTest} <Icon name="play-circle" class="btn__icon" /></a>
+              <a class="btn btn--wa" href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">WhatsApp</a>
             </div>
           </div>
-        );
-      })}
+        </div>
+      </div>
+      <div class="hero__slide hero__slide--poster" role="group" aria-roledescription={fr ? 'diapositive' : 'slide'} aria-label="2 / 2">
+        <img
+          class="hero__media"
+          src={href('images/anglais-pour-tous-1280.webp')}
+          srcset={[640, 960, 1280, 1672].map((w) => `${href(`images/anglais-pour-tous-${w}.webp`)} ${w}w`).join(', ')}
+          sizes="100vw"
+          width="1672"
+          height="941"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="container hero__poster">
+          <h2 class="sr-only">{fr ? 'Anglais pour tous' : 'English for everyone'}</h2>
+          <a class="btn btn--red" href={route('courses', lang)}>{tr.nav.allCourses} <Icon name="play-circle" class="btn__icon" /></a>
+        </div>
+      </div>
     </div>
     <div class="hero__dots">
-      {heroSlides.map((_, i) => (
-        <button class="hero__dot" type="button" aria-current={i === 0 ? 'true' : 'false'} aria-label={`${fr ? 'Diapositive' : 'Slide'} ${i + 1}`}></button>
+      {[1, 2].map((n) => (
+        <button class="hero__dot" type="button" aria-current={n === 1 ? 'true' : 'false'} aria-label={`${fr ? 'Diapositive' : 'Slide'} ${n}`}></button>
       ))}
     </div>
   </section>
@@ -103,21 +111,11 @@ const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
 
   <section class="about" aria-labelledby="qui-sommes-nous">
     <div class="container about__grid">
-      <div class="about__media">
-        <img
-          src={href('images/anglais-pour-tous-960.webp')}
-          srcset={[640, 960, 1280].map((w) => `${href(`images/anglais-pour-tous-${w}.webp`)} ${w}w`).join(', ')}
-          sizes="(min-width: 1200px) 457px, (min-width: 992px) 40vw, calc(100vw - 30px)"
-          width="1672"
-          height="941"
-          alt={fr ? 'Anglais pour tous : groupe de jeunes femmes souriantes en cercle sous le ciel bleu' : 'English for everyone: a group of smiling young women in a circle under a blue sky'}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="about__text">
+      <div class="about__head">
         <p class="kicker">{fr ? 'Académie d’anglais à Cocody, Abidjan' : 'English academy in Cocody, Abidjan'}</p>
         <h2 class="about__title" id="qui-sommes-nous">{fr ? 'L’anglais pour tous' : 'English for everyone'}</h2>
+      </div>
+      <div class="about__text">
         <p>{mission[lang]}</p>
         <p>{fr ? 'Enfants, étudiants, professionnels et entreprises : chacun trouve sa formule, en classe, à domicile ou en ligne.' : 'Children, students, professionals and companies: everyone finds the right option, in class, at home or online.'}</p>
         <div class="link-line">

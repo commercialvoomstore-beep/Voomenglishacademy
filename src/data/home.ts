@@ -2,25 +2,15 @@ import type { Txt } from '../i18n/ui';
 
 type Item = { title: Txt; text: Txt };
 
-// Diaporama d'accueil : deux textes sur la même photo, comme dans l'ancien modèle.
-export const heroSlides: { kicker: Txt; title: { fr: string[]; en: string[] }; text: Txt }[] = [
-  {
-    kicker: { fr: 'Académie d’anglais à Cocody, Abidjan', en: 'English academy in Cocody, Abidjan' },
-    title: { fr: ['Parlez anglais', 'avec confiance'], en: ['Speak English', 'with confidence'] },
-    text: {
-      fr: 'Des cours vivants pour enfants, étudiants, professionnels et entreprises, avec des formateurs qualifiés et un suivi personnalisé.',
-      en: 'Lively classes for children, students, professionals and companies, with qualified trainers and personal follow-up.',
-    },
+// Texte de la première diapositive. La deuxième diapositive est l'image « Anglais pour tous » seule.
+export const hero: { kicker: Txt; title: { fr: string[]; en: string[] }; text: Txt } = {
+  kicker: { fr: 'Académie d’anglais à Cocody, Abidjan', en: 'English academy in Cocody, Abidjan' },
+  title: { fr: ['Parlez anglais', 'avec confiance'], en: ['Speak English', 'with confidence'] },
+  text: {
+    fr: 'Des cours vivants pour enfants, étudiants, professionnels et entreprises, avec des formateurs qualifiés et un suivi personnalisé.',
+    en: 'Lively classes for children, students, professionals and companies, with qualified trainers and personal follow-up.',
   },
-  {
-    kicker: { fr: 'Présentiel · Domicile · En ligne', en: 'In class · At home · Online' },
-    title: { fr: ['En classe,', 'chez vous', 'ou en ligne'], en: ['In class,', 'at home', 'or online'] },
-    text: {
-      fr: 'Choisissez le format et les horaires qui vous conviennent : en semaine, en soirée ou le week-end.',
-      en: 'Choose the format and schedule that suit you: on weekdays, in the evening or at the weekend.',
-    },
-  },
-];
+};
 
 export const reassurance: Item[] = [
   { title: { fr: 'Formateurs qualifiés', en: 'Qualified trainers' }, text: { fr: 'Des formateurs expérimentés et pédagogues.', en: 'Experienced trainers who know how to teach.' } },
