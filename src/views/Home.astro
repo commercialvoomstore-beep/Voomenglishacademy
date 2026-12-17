@@ -23,12 +23,12 @@ const faqLd = {
   '@type': 'FAQPage',
   mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q[lang], acceptedAnswer: { '@type': 'Answer', text: item.a[lang] } })),
 };
-// Couleur, icône et lien de chaque carte, dans l'ordre des engagements (data/home.ts).
+// Couleur et icône de chaque carte, dans l'ordre des engagements (data/home.ts).
 const featureStyle = [
-  { color: 'red', icon: 'reader', link: route('about', lang) },
-  { color: 'blue', icon: 'coaches', link: route('courses', lang) },
-  { color: 'yellow', icon: 'rocket', link: route('courses', lang) },
-  { color: 'navy', icon: 'cert-doc', link: route('test', lang) },
+  { color: 'red', icon: 'reader' },
+  { color: 'blue', icon: 'coaches' },
+  { color: 'yellow', icon: 'rocket' },
+  { color: 'navy', icon: 'cert-doc' },
 ];
 const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
 ---
@@ -101,9 +101,7 @@ const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
           <Icon name={featureStyle[i].icon} class="feature__icon" />
           <h3 class="feature__title">{item.title[lang]}</h3>
           <p>{item.text[lang]}</p>
-          <a class="feature__more" href={featureStyle[i].link} aria-label={`${tr.cta.learnMore}${fr ? ' : ' : ': '}${item.title[lang]}`}>
-            <Icon name="chevron-right" />
-          </a>
+          <span class="feature__more" aria-hidden="true"><Icon name="chevron-right" /></span>
         </article>
       ))}
     </div>

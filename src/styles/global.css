@@ -128,9 +128,8 @@ main:focus { outline: none; }
 .feature__icon { width: 56px; height: 56px; color: currentColor; margin-bottom: 18px; }
 .feature__title { font-family: var(--font-title); font-weight: 700; font-size: 22px; line-height: 24px; text-transform: uppercase; letter-spacing: -.4px; margin-bottom: 12px; }
 .feature p { font-size: 13px; line-height: 18px; }
-.feature__more { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 2px solid var(--c); color: var(--c); display: grid; place-items: center; transition: background-color .2s, color .2s; }
+.feature__more { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 2px solid var(--c); color: var(--c); display: grid; place-items: center; }
 .feature__more svg { width: 16px; height: 16px; }
-.feature__more:hover { background: var(--c); color: #fff; border-color: #fff; }
 
 /* Présentation (titre et texte) */
 .about { padding: 70px 0 100px; }
