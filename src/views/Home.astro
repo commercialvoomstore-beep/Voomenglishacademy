@@ -34,7 +34,7 @@ const featureStyle = [
 const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
 // Mots « SPEAK ENGLISH » : chaque lettre montre une partie d'une photo (pos et size = cadrage dans la lettre).
 type Letter = { char: string; img: string; pos: string; size?: string };
-const speakLines: Letter[][] = [
+const speakWords: Letter[][] = [
   [
     { char: 'S', img: 'images/eleves-groupe.webp', pos: '26% 63%', size: 'auto 260%' },
     { char: 'P', img: 'images/prise-de-parole.webp', pos: '57% 22%', size: 'auto 144%' },
@@ -148,9 +148,9 @@ const speakLines: Letter[][] = [
   <section class="speak" aria-labelledby="speak-title">
     <div class="container">
       <p class="speak__word" aria-hidden="true">
-        {speakLines.map((line) => (
-          <span class="speak__line">
-            {line.map((l) => <span style={`--img: url(${href(l.img)}); --pos: ${l.pos}${l.size ? `; --size: ${l.size}` : ''}`}>{l.char}</span>)}
+        {speakWords.map((word) => (
+          <span class="speak__part">
+            {word.map((l) => <span style={`--img: url(${href(l.img)}); --pos: ${l.pos}${l.size ? `; --size: ${l.size}` : ''}`}>{l.char}</span>)}
           </span>
         ))}
       </p>
