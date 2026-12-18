@@ -17,11 +17,14 @@ export type Formation = {
   levels: Txt;
   modes: Mode[];
   program: { title: Txt; text: Txt }[];
-  // Tarif affiché. null affiche « Sur devis ». Exemple : { fr: 'À partir de 50 000 FCFA / mois', en: 'From 50,000 FCFA / month' }.
+  // Tarif affiché. null affiche « Sur devis ».
   price: Txt | null;
   form: FormKind;
   extra?: { title: Txt; text: Txt };
 };
+
+// Prix de départ affiché sur toutes les formations. Pour un prix propre à une formation, remplacez `fromPrice` par un texte dans les deux langues, ou par `null` pour afficher « Sur devis ».
+const fromPrice: Txt = { fr: 'À partir de 50\u00a0000\u00a0FCFA', en: 'From 50,000 FCFA' };
 
 export const formations: Formation[] = [
   {
@@ -69,7 +72,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Expression orale', en: 'Speaking' }, text: { fr: 'Jeux de rôle, débats et mises en situation à chaque séance.', en: 'Role plays, debates and real-life situations in every class.' } },
       { title: { fr: 'Évaluation de fin de niveau', en: 'End-of-level assessment' }, text: { fr: 'Test final et certificat de niveau VEA.', en: 'Final test and VEA level certificate.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'inscription',
   },
   {
@@ -117,7 +120,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Entretien et CV', en: 'Interview and CV' }, text: { fr: 'Se présenter, valoriser son parcours, préparer les questions difficiles.', en: 'Introducing yourself, showcasing your experience, preparing for tough questions.' } },
       { title: { fr: 'Small talk et networking', en: 'Small talk and networking' }, text: { fr: 'Échanger avec aisance lors des événements professionnels.', en: 'Chatting with ease at professional events.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'inscription',
   },
   {
@@ -162,7 +165,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Préparation aux examens', en: 'Exam preparation' }, text: { fr: 'Méthode, stratégies et examens blancs TOEFL, IELTS ou TOEIC.', en: 'Method, strategies and TOEFL, IELTS or TOEIC mock exams.' } },
       { title: { fr: 'Bilans réguliers', en: 'Regular reviews' }, text: { fr: 'Mesure des progrès et ajustement du plan.', en: 'Progress checks and plan updates.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'inscription',
   },
   {
@@ -206,7 +209,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Cours réguliers', en: 'Regular lessons' }, text: { fr: "Séances interactives avec des supports adaptés à l'âge et au niveau.", en: 'Interactive lessons with materials suited to age and level.' } },
       { title: { fr: 'Suivi et retours', en: 'Follow-up and feedback' }, text: { fr: 'Point régulier sur les progrès, avec les parents pour les enfants.', en: 'Regular progress updates, with parents for children.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'domicile',
     extra: {
       title: { fr: 'Zones couvertes', en: 'Areas covered' },
@@ -258,7 +261,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Suivi et rapports', en: 'Follow-up and reports' }, text: { fr: 'Présences, évaluations et rapport de progression pour chaque participant.', en: 'Attendance, assessments and a progress report for each participant.' } },
       { title: { fr: 'Bilan final', en: 'Final review' }, text: { fr: 'Évaluation finale et attestations de formation.', en: 'Final assessment and training certificates.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'entreprise',
   },
   {
@@ -302,7 +305,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Projets', en: 'Projects' }, text: { fr: 'Présentations, débats et défis en équipe.', en: 'Presentations, debates and team challenges.' } },
       { title: { fr: 'Évaluation finale', en: 'Final assessment' }, text: { fr: 'Test, présentation orale et certificat VEA.', en: 'Test, oral presentation and VEA certificate.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'inscription',
   },
   {
@@ -349,7 +352,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Soutien scolaire', en: 'School support' }, text: { fr: "Révision des notions vues à l'école, pour les plus grands.", en: 'Revising what they learn at school, for older children.' } },
       { title: { fr: 'Retours aux parents', en: 'Feedback for parents' }, text: { fr: 'Bilan régulier et conseils pour pratiquer à la maison.', en: 'Regular reports and tips to practise at home.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'inscription',
   },
   {
@@ -394,7 +397,7 @@ export const formations: Formation[] = [
       { title: { fr: 'Supports numériques', en: 'Digital materials' }, text: { fr: 'Fiches, exercices et quiz en ligne.', en: 'Worksheets, exercises and online quizzes.' } },
       { title: { fr: 'Suivi', en: 'Follow-up' }, text: { fr: 'Évaluations régulières et certificat de fin de formation.', en: 'Regular assessments and an end-of-course certificate.' } },
     ],
-    price: null,
+    price: fromPrice,
     form: 'inscription',
   },
 ];

@@ -103,8 +103,8 @@ export const faq: { q: Txt; a: Txt }[] = [
   {
     q: { fr: 'Quels sont vos tarifs ?', en: 'How much do your courses cost?' },
     a: {
-      fr: 'Le tarif dépend de la formation, du format (groupe, individuel, domicile, en ligne) et du nombre d’heures. Consultez la page Tarifs ou demandez-nous un devis gratuit sur WhatsApp : nous vous répondons rapidement.',
-      en: 'The price depends on the course, the format (group, one-to-one, at home, online) and the number of hours. See the Pricing page or ask us for a free quote on WhatsApp: we answer quickly.',
+      fr: 'Nos formations commencent à partir de 50\u00a0000\u00a0FCFA. Le tarif exact dépend de la formation, du format (groupe, individuel, domicile, en ligne) et du nombre d’heures. Consultez la page Tarifs ou demandez-nous un devis gratuit sur WhatsApp : nous vous répondons rapidement.',
+      en: 'Our courses start from 50,000 FCFA. The exact price depends on the course, the format (group, one-to-one, at home, online) and the number of hours. See the Pricing page or ask us for a free quote on WhatsApp: we answer quickly.',
     },
   },
   {

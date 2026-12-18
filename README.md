@@ -39,8 +39,8 @@ npm run preview  # aperçu du site final
 | Couleurs et mise en page | `src/styles/global.css` |
 | Photos de l'accueil, logo, image de partage | `public/images/`, `public/og-image.jpg` |
 
-Pour afficher un tarif, remplacez `price: null` par un texte dans les deux langues, par exemple
-`price: { fr: 'À partir de 50 000 FCFA / mois', en: 'From 50,000 FCFA / month' }`. Avec `null`, le site affiche « Sur devis ».
+Toutes les formations affichent « À partir de 50 000 FCFA » (constante `fromPrice` en haut de `src/data/formations.ts`). Pour un prix propre à une formation, remplacez `price: fromPrice` par un texte dans les deux langues, par exemple
+`price: { fr: 'À partir de 80 000 FCFA / mois', en: 'From 80,000 FCFA / month' }`. Avec `null`, le site affiche « Sur devis ».
 
 ## Formulaires
 
