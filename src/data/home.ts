@@ -3,8 +3,7 @@ import type { Txt } from '../i18n/ui';
 type Item = { title: Txt; text: Txt };
 
 // Texte de la première diapositive. La deuxième diapositive est l'image « Anglais pour tous » seule.
-export const hero: { kicker: Txt; title: { fr: string[]; en: string[] }; text: Txt } = {
-  kicker: { fr: 'Académie d’anglais à Cocody, Abidjan', en: 'English academy in Cocody, Abidjan' },
+export const hero: { title: { fr: string[]; en: string[] }; text: Txt } = {
   title: { fr: ['Parlez anglais', 'avec confiance'], en: ['Speak English', 'with confidence'] },
   text: {
     fr: 'Des cours vivants pour enfants, étudiants, professionnels et entreprises, avec des formateurs qualifiés et un suivi personnalisé.',

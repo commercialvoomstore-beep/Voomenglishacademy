@@ -112,7 +112,6 @@ main:focus { outline: none; }
 .hero__slide.is-active { opacity: 1; visibility: visible; }
 .hero__content { max-width: 540px; margin-left: auto; transform: translateY(20px); transition: transform .8s ease; }
 .hero__slide.is-active .hero__content { transform: none; }
-.hero__kicker { font-family: var(--font-body); font-weight: 300; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
 .hero__title { font-family: var(--font-title); font-weight: 700; font-size: 54px; line-height: 1.02; text-transform: uppercase; letter-spacing: -1px; margin-bottom: 20px; }
 .hero__text { font-weight: 300; font-size: 17px; line-height: 1.6; max-width: 470px; margin-bottom: 34px; opacity: .95; }
 .hero__dots { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
