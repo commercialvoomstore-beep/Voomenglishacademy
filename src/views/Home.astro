@@ -32,14 +32,25 @@ const featureStyle = [
   { color: 'navy', icon: 'cert-doc' },
 ];
 const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
-// Mot « SPEAK » : chaque lettre montre une partie d'une photo de l'accueil.
-const speak: { char: string; img: string; pos: string; size?: string }[] = [
-  { char: 'S', img: 'images/anglais-pour-tous-1280.webp', pos: '6% 50%' },
-  { char: 'P', img: 'images/hero-etudiante-1280.webp', pos: '40% 25%' },
-  { char: 'E', img: 'images/anglais-pour-tous-1280.webp', pos: '94% 45%' },
-  { char: 'A', img: 'images/hero-etudiante-1280.webp', pos: '50% 85%' },
-  // K : cadrage serré sur les visages du bas, sans le texte imprimé dans l'image.
-  { char: 'K', img: 'images/anglais-pour-tous-1280.webp', pos: '70% 100%', size: 'auto 240%' },
+// Mots « SPEAK ENGLISH » : chaque lettre montre une partie d'une photo (pos et size = cadrage dans la lettre).
+type Letter = { char: string; img: string; pos: string; size?: string };
+const speakLines: Letter[][] = [
+  [
+    { char: 'S', img: 'images/eleves-groupe.webp', pos: '26% 63%', size: 'auto 260%' },
+    { char: 'P', img: 'images/prise-de-parole.webp', pos: '57% 22%', size: 'auto 144%' },
+    { char: 'E', img: 'images/salle-de-cours.webp', pos: '66% 41%', size: 'auto 273%' },
+    { char: 'A', img: 'images/eleves-groupe.webp', pos: '81% 0%', size: 'auto 333%' },
+    { char: 'K', img: 'images/hero-etudiante-1280.webp', pos: '40% 25%' },
+  ],
+  [
+    { char: 'E', img: 'images/eleves-groupe.webp', pos: '41% 39%', size: 'auto 333%' },
+    { char: 'N', img: 'images/anglais-pour-tous-1280.webp', pos: '70% 100%', size: 'auto 240%' },
+    { char: 'G', img: 'images/eleves-groupe.webp', pos: '63% 21%', size: 'auto 500%' },
+    { char: 'L', img: 'images/eleves-groupe.webp', pos: '22% 6%', size: 'auto 382%' },
+    { char: 'I', img: 'images/prise-de-parole.webp', pos: '52% 5%', size: 'auto 180%' },
+    { char: 'S', img: 'images/eleves-groupe.webp', pos: '6% 45%', size: 'auto 500%' },
+    { char: 'H', img: 'images/eleves-groupe.webp', pos: '46% 26%', size: 'auto 420%' },
+  ],
 ];
 ---
 <Base
@@ -137,11 +148,15 @@ const speak: { char: string; img: string; pos: string; size?: string }[] = [
   <section class="speak" aria-labelledby="speak-title">
     <div class="container">
       <p class="speak__word" aria-hidden="true">
-        {speak.map((l) => <span style={`--img: url(${href(l.img)}); --pos: ${l.pos}${l.size ? `; --size: ${l.size}` : ''}`}>{l.char}</span>)}
+        {speakLines.map((line) => (
+          <span class="speak__line">
+            {line.map((l) => <span style={`--img: url(${href(l.img)}); --pos: ${l.pos}${l.size ? `; --size: ${l.size}` : ''}`}>{l.char}</span>)}
+          </span>
+        ))}
       </p>
       <h2 class="speak__tagline" id="speak-title">
         {fr ? 'De votre première phrase à votre discours de remise de diplôme,' : 'From your very first sentence to your graduation speech,'}
-        <strong>{fr ? 'prenez la parole avec assurance.' : 'speak English with confidence.'}</strong>
+        <strong>{fr ? 'prenez la parole avec assurance.' : 'take the floor with confidence.'}</strong>
       </h2>
     </div>
   </section>
