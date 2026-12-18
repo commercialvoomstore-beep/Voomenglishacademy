@@ -101,7 +101,7 @@ main:focus { outline: none; }
 /* Diaporama d'accueil : chaque diapositive a sa photo. */
 .hero { position: relative; height: 600px; background: var(--navy); overflow: hidden; color: #fff; }
 .hero__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 22%; }
-.hero__slide--text::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(270deg, rgba(0, 39, 103, .9) 0%, rgba(0, 39, 103, .62) 45%, rgba(0, 39, 103, .12) 100%); }
+.hero__slide--text::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(270deg, rgba(0, 0, 0, .74) 0%, rgba(0, 0, 0, .52) 45%, rgba(0, 0, 0, .08) 100%); }
 .hero__slides { position: relative; z-index: 2; height: 100%; }
 .hero__slide { position: absolute; inset: 0; isolation: isolate; display: flex; align-items: center; padding-bottom: 90px; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s; }
 .hero__slide > .container { position: relative; z-index: 2; }
@@ -602,7 +602,7 @@ main:has(> .section--end:last-child) + .site-footer { margin-top: 0; }
   .logo__text { font-size: 18px; }
   .main-nav__actions { flex-direction: column; align-items: stretch; }
   .hero { height: 540px; }
-  .hero__slide--text::before { background: linear-gradient(180deg, rgba(0, 39, 103, .5) 0%, rgba(0, 39, 103, .88) 100%); }
+  .hero__slide--text::before { background: linear-gradient(180deg, rgba(0, 0, 0, .52) 0%, rgba(0, 0, 0, .8) 100%); }
   .hero__slide--poster .hero__media { height: min(97vw, 100%); object-position: 50% 50%; }
   .hero__media { object-position: 25% 20%; }
   .hero__content { margin-left: 0; }
