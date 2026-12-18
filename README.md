@@ -7,7 +7,7 @@ En ligne : https://commercialvoomstore-beep.github.io/Voomenglishacademy/
 
 ## Pages
 
-- Accueil, formations (une page par formation), test de niveau (20 questions, A1 à C1, note sur 20), à propos, tarifs et inscription, blog, contact, confidentialité.
+- Accueil, formations (une page par formation), test de niveau (20 questions, A1 à C1, note sur 20, correction expliquée de chaque erreur), à propos, tarifs et inscription, blog, contact, confidentialité.
 - Une page « Cours d'anglais à … » pour chacune des 13 communes d'Abidjan, et une page qui les liste toutes.
 - Espace administrateur : `/admin/` (demandes enregistrées dans Supabase).
 - Bouton WhatsApp flottant sur toutes les pages, plan du site (`sitemap.xml`) et données structurées pour Google.
@@ -32,7 +32,7 @@ npm run preview  # aperçu du site final
 | Accueil (avantages, étapes, FAQ) | `src/data/home.ts` |
 | À propos (mission, valeurs, équipe, méthode) | `src/data/about.ts` |
 | Témoignages (la section apparaît dès le premier témoignage) | `src/data/testimonials.ts` |
-| Questions du test de niveau | `src/data/quiz.ts` |
+| Questions du test de niveau, avec le point de grammaire et l’explication de chaque question | `src/data/quiz.ts` |
 | Articles du blog | `src/data/blog.ts` |
 | Communes d'Abidjan (une page par commune) et leurs quartiers | `src/data/communes.ts` |
 | Textes communs (menus, boutons, formulaires) en français et en anglais | `src/i18n/ui.ts` |

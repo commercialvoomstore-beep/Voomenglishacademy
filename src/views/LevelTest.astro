@@ -13,6 +13,7 @@ const tr = t(lang);
 const fr = lang === 'fr';
 const dontKnow = fr ? 'Je ne sais pas' : "I don't know";
 const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
+const perLevel = (code: string) => questions.filter((q) => q.level === code).length;
 ---
 <Base
   lang={lang}
@@ -26,7 +27,7 @@ const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
   <PageHero
     lang={lang}
     title={fr ? 'Test de niveau d’anglais gratuit' : 'Free English level test'}
-    lead={fr ? '20 questions, environ 10 minutes. Vous obtenez une estimation de votre niveau (A1 à C1) et une recommandation de formation.' : '20 questions, about 10 minutes. You get an estimate of your level (A1 to C1) and a course recommendation.'}
+    lead={fr ? '20 questions, environ 10 minutes. Vous obtenez une estimation de votre niveau (A1 à C1), la correction de vos erreurs et une recommandation de formation.' : '20 questions, about 10 minutes. You get an estimate of your level (A1 to C1), the correction of your mistakes and a course recommendation.'}
     crumbs={[{ label: tr.nav.test }]}
   />
 
@@ -41,6 +42,7 @@ const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
               <li>{fr ? '20 questions à choix multiple, de la plus simple à la plus difficile.' : '20 multiple-choice questions, from easiest to hardest.'}</li>
               <li>{fr ? 'Aucune limite de temps : comptez environ 10 minutes.' : 'No time limit: allow about 10 minutes.'}</li>
               <li>{fr ? 'Répondez sans aide. Si vous ne savez pas, choisissez « Je ne sais pas ».' : 'Answer without help. If you do not know, choose “I don’t know”.'}</li>
+              <li>{fr ? 'À la fin : votre note sur 20, votre niveau et la correction expliquée de chaque erreur.' : 'At the end: your score out of 20, your level and an explained correction of each mistake.'}</li>
               <li>{fr ? 'Gratuit et sans inscription. Vos réponses restent sur votre appareil.' : 'Free, no sign-up. Your answers stay on your device.'}</li>
             </ul>
             <button class="btn btn--red" type="button" data-start style="margin-top:28px">{fr ? 'Commencer le test' : 'Start the test'}</button>
@@ -54,7 +56,7 @@ const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
             </div>
             {questions.map((q, i) => (
               <fieldset class:list={['quiz-q', { 'is-current': i === 0 }]} data-answer={q.answer} data-level={q.level}>
-                <legend>Question {i + 1} / {questions.length}</legend>
+                <legend>Question {i + 1} / {questions.length} <span class="quiz-q__level">{fr ? 'Niveau' : 'Level'} {q.level}</span></legend>
                 <p class="prompt" lang="en">{q.prompt.replace('___', '_____')}</p>
                 <div class="quiz-options">
                   {q.options.map((o, j) => (
@@ -74,15 +76,27 @@ const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
 
           <div class="quiz-step quiz-result" data-step="result" hidden tabindex="-1">
             <p class="kicker">{fr ? 'Votre résultat' : 'Your result'}</p>
-            <p class="result-note">
-              <span class="result-note__label">{fr ? 'Votre note' : 'Your score'}</span>
-              <span class="result-note__value"><span data-score-value></span><span aria-hidden="true">/20</span><span class="sr-only">{fr ? ' sur 20' : ' out of 20'}</span></span>
-            </p>
+            <div class="result-head">
+              <p class="score-ring" data-score-ring>
+                <span class="score-ring__label">{fr ? 'Votre note' : 'Your score'}</span>
+                <span class="score-ring__value" aria-hidden="true"><span data-score-anim>0</span><small>/20</small></span>
+                <span class="sr-only"><span data-score-value></span>{fr ? ' sur 20' : ' out of 20'}</span>
+              </p>
+              <div>
+                <p class="result-cheer" data-cheer></p>
+                <dl class="result-stats">
+                  <div class="result-stats__good"><dt>{fr ? 'Bonnes réponses' : 'Correct answers'}</dt><dd data-stat="good"></dd></div>
+                  <div class="result-stats__wrong"><dt>{fr ? 'Erreurs' : 'Mistakes'}</dt><dd data-stat="wrong"></dd></div>
+                  <div class="result-stats__unknown"><dt>{dontKnow}</dt><dd data-stat="unknown"></dd></div>
+                  <div class="result-stats__streak"><dt>{fr ? 'Meilleure série' : 'Best streak'}</dt><dd data-stat="streak"></dd></div>
+                </dl>
+              </div>
+            </div>
             {order.map((code) => {
               const lv = levels[code];
               const course = formationByKey(lv.course)!;
               return (
-                <div data-level-block={code} data-course-title={course.title.fr} hidden>
+                <div data-level-block={code} data-course-title={course.title.fr} data-cheer={lv.cheer[lang]} hidden>
                   <div class="result-level" style="margin-top:14px">
                     <span class="result-badge">{code}</span>
                     <h2>{fr ? 'Niveau' : 'Level'} {code} · {lv.name[lang]}</h2>
@@ -99,6 +113,50 @@ const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
                 </div>
               );
             })}
+            <h3 class="result-sub">{fr ? 'Votre profil par niveau' : 'Your profile by level'}</h3>
+            <ul class="level-profile">
+              {order.map((code) => (
+                <li data-profile={code}>
+                  <span class="level-profile__code">{code}</span>
+                  <span class="level-profile__bar" aria-hidden="true"><span data-profile-bar></span></span>
+                  <span class="level-profile__score"><span data-profile-score>0</span> / {perLevel(code)}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h3 class="result-sub">{fr ? 'Correction détaillée' : 'Detailed correction'}</h3>
+            <div class="note review-focus" data-review-focus>
+              <strong>{fr ? 'À revoir en priorité :' : 'Review first:'}</strong>
+              <ul class="review-chips" data-review-chips></ul>
+            </div>
+            <p class="note review-perfect" data-review-perfect hidden>{fr ? 'Aucune erreur : vous avez tout bon. Bravo !' : 'No mistakes: everything is correct. Well done!'}</p>
+            <div class="review-filter" role="group" aria-label={fr ? 'Questions à afficher' : 'Questions to show'}>
+              <button type="button" aria-pressed="true" data-filter="errors">{fr ? 'Mes erreurs' : 'My mistakes'} (<span data-count-errors>0</span>)</button>
+              <button type="button" aria-pressed="false" data-filter="all">{fr ? 'Toutes les questions' : 'All questions'} ({questions.length})</button>
+            </div>
+            <ol class="review-list show-errors" data-review-list data-label-good={fr ? 'Réussi' : 'Correct'} data-label-wrong={fr ? 'Erreur' : 'Mistake'} data-label-unknown={fr ? 'Sans réponse' : 'No answer'}>
+              {questions.map((q, i) => {
+                const [before, after] = q.prompt.split('___');
+                const good = q.options[q.answer];
+                return (
+                  <li class="review-item" id={`correction-${i + 1}`} data-review={i} data-topic={q.topic[lang]}>
+                    <div class="review-item__head">
+                      <span class="review-item__num">Question {i + 1}</span>
+                      <span class="review-item__level">{q.level}</span>
+                      <span class="review-item__topic">{q.topic[lang]}</span>
+                      <span class="review-item__status" data-review-status></span>
+                    </div>
+                    <p class="review-item__sentence" lang="en">{before}<mark>{good}</mark>{after}</p>
+                    <div class="review-item__answers">
+                      <p class="review-item__yours">{fr ? 'Votre réponse : ' : 'Your answer: '}<span data-review-yours></span></p>
+                      <p class="review-item__good">{fr ? 'Bonne réponse : ' : 'Correct answer: '}<strong lang="en">{good}</strong></p>
+                    </div>
+                    <p class="review-item__why"><strong>{fr ? 'Pourquoi ? ' : 'Why? '}</strong>{q.explain[lang]}</p>
+                  </li>
+                );
+              })}
+            </ol>
+
             <p class="form-notice" style="margin-top:22px">
               {fr ? 'Ce test donne une estimation. Un formateur confirme votre niveau lors de votre premier rendez-vous, avec une partie orale.' : 'This test gives an estimate. A trainer confirms your level at your first meeting, with a speaking part.'}
               {' '}<button class="btn-linklike" type="button" data-restart>{fr ? 'Refaire le test' : 'Take the test again'}</button>
