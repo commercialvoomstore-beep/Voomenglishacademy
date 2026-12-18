@@ -25,7 +25,12 @@ if (quiz) {
     prev.disabled = i === 0;
     next.disabled = !answered(qs[i]);
     nextLabel.textContent = i === qs.length - 1 ? next.dataset.labelLast! : next.dataset.labelNext!;
-    if (focus) (answered(qs[i]) ?? qs[i].querySelector('input'))?.focus();
+    if (!focus) return;
+    // Sur téléphone, l'en-tête fixe peut cacher la question, ou les boutons sont sous l'écran : on remonte au début du formulaire.
+    const box = form.getBoundingClientRect();
+    const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+    if (box.top < headerBottom || box.bottom > innerHeight) form.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    (answered(qs[i]) ?? qs[i].querySelector('input'))?.focus({ preventScroll: true });
   }
 
   // « errors » montre seulement les erreurs et les « je ne sais pas », « all » montre les 20 questions.
