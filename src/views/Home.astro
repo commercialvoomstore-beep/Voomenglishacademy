@@ -5,7 +5,6 @@ import FormationCard from '../components/FormationCard.astro';
 import Modes from '../components/Modes.astro';
 import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
-import CtaFinal from '../components/CtaFinal.astro';
 import { formations } from '../data/formations';
 import { communes, communeHref } from '../data/communes';
 import { hero, reassurance, why, steps, faq } from '../data/home';
@@ -259,11 +258,4 @@ const speakWords: Letter[][] = [
       </div>
     </div>
   </section>
-
-  <CtaFinal
-    lang={lang}
-    withForm
-    title={fr ? 'Prêt(e) à parler anglais avec confiance ?' : 'Ready to speak English with confidence?'}
-    text={fr ? 'Commencez par un test de niveau gratuit. Nous vous proposons ensuite la formation et le format les plus adaptés à vos objectifs.' : 'Start with a free level test. We then suggest the course and format that best fit your goals.'}
-  />
 </Base>
