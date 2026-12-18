@@ -472,6 +472,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 /* Pied de page */
 /* Bande blanche vide au-dessus du pied de page (hauteur de l'ancien bloc partenaires). */
 .site-footer { background: var(--steel); color: #fff; padding: 40px 0; margin-top: 162px; }
+/* La bande blanche sépare une dernière section colorée du pied de page. Après une dernière section blanche (accueil), elle ferait un trop grand vide. */
+main:has(> .section--end:last-child) + .site-footer { margin-top: 0; }
 .site-footer__grid { display: grid; grid-template-columns: 341fr 390fr 409fr; }
 .site-footer__col { padding: 22px 0 18px 48px; }
 .site-footer__col:first-child { padding-left: 0; }
