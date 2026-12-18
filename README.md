@@ -64,7 +64,7 @@ Variables facultatives (**Settings > Secrets and variables > Actions > Variables
 - Ajoutez les noms et photos de l'équipe (`src/data/about.ts`) et de vrais témoignages (`src/data/testimonials.ts`).
 - Faites relire la politique de confidentialité (`src/views/Privacy.astro`).
 - Vérifiez les quartiers cités pour chaque commune dans `src/data/communes.ts`.
-- Remplacez les photos `public/images/cours-*.jpg` et `src/assets/img/hero-bg.jpg` : elles viennent des captures du site de référence. Gardez les mêmes noms de fichiers.
+- Remplacez les photos `public/images/cours-cabinet.jpg`, `public/images/cours-domicile.jpg` et `src/assets/img/hero-bg.jpg` : elles viennent des captures du site de référence (`cours-en-ligne.jpg` est déjà la photo de VEA). Gardez les mêmes noms de fichiers.
 
 ## Licences
 
