@@ -152,7 +152,7 @@ const speakWords: Letter[][] = [
         <h2 class="section-title" id="valeurs">{valuesIntro.title[lang]}</h2>
         <p>{valuesIntro.text[lang]}</p>
       </header>
-      <ul class="values__grid" role="list">
+      <ul class="values__grid" role="list" tabindex="0" aria-label={valuesIntro.title[lang]}>
         {values.map((v, i) => (
           <li class="value">
             <span class="value__icon"><Icon name={valueIcons[i]} /></span>
