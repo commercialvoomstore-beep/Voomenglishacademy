@@ -347,7 +347,9 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .result-level { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-bottom: 22px; }
 .result-badge { display: grid; place-items: center; width: 96px; height: 96px; background: var(--navy); color: #fff; font-family: var(--font-title); font-weight: 700; font-size: 40px; }
 .result-level h2 { font-family: var(--font-title); font-weight: 700; font-size: 26px; text-transform: uppercase; color: var(--title); letter-spacing: -.4px; }
-.result-score { color: var(--text); margin-top: 4px; }
+.result-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 8px 0 6px; }
+.result-note__label { font-family: var(--font-title); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: -.3px; color: var(--title); }
+.result-note__value { font-family: var(--font-title); font-weight: 700; font-size: 60px; line-height: 1; letter-spacing: -1px; color: var(--red); }
 .level-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 22px; }
 .level-scale li { padding: 8px 4px; text-align: center; background: var(--light-bg); font-family: var(--font-title); font-weight: 700; font-size: 13px; color: var(--text); }
 .level-scale li.is-active { background: var(--red); color: #fff; }

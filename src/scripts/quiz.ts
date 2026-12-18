@@ -29,13 +29,14 @@ if (quiz) {
     const level = thresholds.find((t) => score >= t.min)!.level;
     form.hidden = true;
     const result = step('result');
+    // Note sur 20 : une bonne réponse vaut un point (le test a 20 questions).
+    result.querySelector('[data-score-value]')!.textContent = String(score);
     let courseTitle = '';
     result.querySelectorAll<HTMLElement>('[data-level-block]').forEach((block) => {
       const on = block.dataset.levelBlock === level;
       block.hidden = !on;
       if (!on) return;
       courseTitle = block.dataset.courseTitle!;
-      block.querySelector('[data-score-text]')!.textContent = `${document.documentElement.lang === 'fr' ? 'Score : ' : 'Score: '}${score} / ${qs.length}`;
       const text = quiz!.dataset.waTemplate!.replace('{level}', level).replace('{score}', String(score));
       block.querySelector<HTMLAnchorElement>('[data-wa-result]')!.href += `?text=${encodeURIComponent(text)}`;
     });

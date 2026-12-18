@@ -74,6 +74,10 @@ const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
 
           <div class="quiz-step quiz-result" data-step="result" hidden tabindex="-1">
             <p class="kicker">{fr ? 'Votre résultat' : 'Your result'}</p>
+            <p class="result-note">
+              <span class="result-note__label">{fr ? 'Votre note' : 'Your score'}</span>
+              <span class="result-note__value"><span data-score-value></span><span aria-hidden="true">/20</span><span class="sr-only">{fr ? ' sur 20' : ' out of 20'}</span></span>
+            </p>
             {order.map((code) => {
               const lv = levels[code];
               const course = formationByKey(lv.course)!;
@@ -81,10 +85,7 @@ const order = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
                 <div data-level-block={code} data-course-title={course.title.fr} hidden>
                   <div class="result-level" style="margin-top:14px">
                     <span class="result-badge">{code}</span>
-                    <div>
-                      <h2>{fr ? 'Niveau' : 'Level'} {code} · {lv.name[lang]}</h2>
-                      <p class="result-score"><span data-score-text></span></p>
-                    </div>
+                    <h2>{fr ? 'Niveau' : 'Level'} {code} · {lv.name[lang]}</h2>
                   </div>
                   <ol class="level-scale" aria-hidden="true">
                     {order.map((c) => <li class:list={{ 'is-active': c === code }}>{c}</li>)}
