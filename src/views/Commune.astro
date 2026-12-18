@@ -19,11 +19,11 @@ const hub = fr ? 'Communes d’Abidjan' : 'Abidjan districts';
 
 // Titre de 50 à 60 caractères et description de 140 à 155 caractères pour Google.
 const enTitle = `English lessons in ${c.name}, Abidjan | Voomenglish Academy`;
-const title = fr ? `Cours d’anglais ${at}, Abidjan | Voomenglish Academy` : enTitle.length <= 60 ? enTitle : `English lessons in ${c.name} | Voomenglish Academy`;
+const title = c.meta?.title[lang] ?? (fr ? `Cours d’anglais ${at}, Abidjan | Voomenglish Academy` : enTitle.length <= 60 ? enTitle : `English lessons in ${c.name} | Voomenglish Academy`);
 // La description garde la version la plus longue qui tient dans 155 caractères (nombre de quartiers, phrase en plus).
 const centre = fr ? (isHome ? 'dans notre centre' : 'au centre de Cocody') : (isHome ? 'at our centre' : 'at our Cocody centre');
 const extras = fr ? ['', ' Enfants et adultes.'] : ['', ' Kids and adults.'];
-const description = c.quartiers
+const autoDescription = c.quartiers
   .flatMap((_, k) => extras.map((extra) => {
     const q = c.quartiers.slice(0, k + 1).join(', ');
     return fr
@@ -32,6 +32,7 @@ const description = c.quartiers
   }))
   .filter((d) => d.length <= 155)
   .sort((a, b) => b.length - a.length)[0];
+const description = c.meta?.description?.[lang] ?? autoDescription;
 
 const modes = [
   {

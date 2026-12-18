@@ -27,8 +27,8 @@ const articleLd = {
 ---
 <Base
   lang={lang}
-  title={post.title[lang]}
-  description={post.description[lang]}
+  title={post.meta.title[lang]}
+  description={post.meta.description[lang]}
   alternates={{ fr: postHref(post, 'fr'), en: postHref(post, 'en') }}
   current="blog"
   type="article"

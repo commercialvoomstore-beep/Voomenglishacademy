@@ -24,7 +24,7 @@ const { lang, title, description, alternates, current, image = 'og-image.jpg', t
 const tr = t(lang);
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const abs = (path: string) => new URL(path, Astro.site).href;
-const fullTitle = title.includes('Voomenglish') ? title : `${title} | VEA – Voomenglish Academy`;
+const fullTitle = /Voomenglish|VEA/.test(title) ? title : `${title} | VEA – Voomenglish Academy`;
 ---
 <!doctype html>
 <html lang={lang}>

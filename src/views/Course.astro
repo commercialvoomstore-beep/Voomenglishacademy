@@ -39,8 +39,8 @@ const courseLd = {
 ---
 <Base
   lang={lang}
-  title={fr ? `${f.title.fr} à Abidjan (Cocody)` : `${f.title.en} in Abidjan (Cocody)`}
-  description={f.short[lang]}
+  title={f.meta.title[lang]}
+  description={f.meta.description[lang]}
   alternates={{ fr: courseHref(f, 'fr'), en: courseHref(f, 'en') }}
   current="courses"
   jsonLd={[courseLd]}

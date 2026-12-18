@@ -19,6 +19,8 @@ export type Formation = {
   program: { title: Txt; text: Txt }[];
   // Tarif affiché. null affiche « Sur devis ».
   price: Txt | null;
+  // Titre (50 à 60 caractères) et description (140 à 155 caractères) pour Google.
+  meta: { title: Txt; description: Txt };
   form: FormKind;
   extra?: { title: Txt; text: Txt };
 };
@@ -61,7 +63,7 @@ export const formations: Formation[] = [
       en: ['Adults and students who are starting or restarting English', 'Anyone who wants to reach the next level', 'High school and university students who want stronger foundations'],
     },
     duration: { fr: '8 à 12 semaines par niveau', en: '8 to 12 weeks per level' },
-    frequency: { fr: '2 à 3 séances de 1h30 par semaine', en: '2 to 3 classes of 1.5 hours per week' },
+    frequency: { fr: '2 à 3 séances de 1h30 par semaine, en journée, en soirée ou le samedi', en: '2 to 3 classes of 1.5 hours per week, in the daytime, evenings or Saturdays' },
     levels: { fr: 'A1 à C1', en: 'A1 to C1' },
     modes: ['presentiel', 'en_ligne', 'domicile'],
     program: [
@@ -73,6 +75,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Évaluation de fin de niveau', en: 'End-of-level assessment' }, text: { fr: 'Test final et certificat de niveau VEA.', en: 'Final test and VEA level certificate.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Apprendre l’anglais à Abidjan (A1-C1) | Voomenglish Academy', en: 'Learn English in Abidjan (A1 to C1) | Voomenglish Academy' },
+      description: {
+        fr: 'Apprendre l’anglais à Abidjan dans notre école d’anglais de Cocody : petits groupes, niveaux A1 à C1, en journée, en soirée ou le samedi. Inscrivez-vous !',
+        en: 'Learn English in Abidjan at our English school in Cocody: small groups, levels A1 to C1, daytime, evening or Saturday classes. Enrol now with us!',
+      },
+    },
     form: 'inscription',
   },
   {
@@ -121,6 +130,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Small talk et networking', en: 'Small talk and networking' }, text: { fr: 'Échanger avec aisance lors des événements professionnels.', en: 'Chatting with ease at professional events.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Anglais professionnel et cours du soir Abidjan | VEA', en: 'Business English and evening classes in Abidjan | VEA' },
+      description: {
+        fr: 'Cours d’anglais du soir à Abidjan pour travailleurs : e-mails, réunions et présentations. 2 séances par semaine, en soirée ou le samedi. Inscrivez-vous !',
+        en: 'Evening English classes in Abidjan for working people: emails, meetings and presentations. 2 classes a week, in the evening or on Saturday. Enrol today!',
+      },
+    },
     form: 'inscription',
   },
   {
@@ -166,6 +182,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Bilans réguliers', en: 'Regular reviews' }, text: { fr: 'Mesure des progrès et ajustement du plan.', en: 'Progress checks and plan updates.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Cours particulier d’anglais Abidjan avec un coach | VEA', en: 'Private English lessons Abidjan with a coach | VEA' },
+      description: {
+        fr: 'Cours particulier d’anglais à Abidjan avec un coach ou professeur d’anglais particulier : vos horaires, au centre, en ligne ou chez vous. Écrivez-nous !',
+        en: 'Private English lessons in Abidjan with a personal coach or tutor: your schedule, at our centre, online or at your home. Message us for a free quote!',
+      },
+    },
     form: 'inscription',
   },
   {
@@ -210,6 +233,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Suivi et retours', en: 'Follow-up and feedback' }, text: { fr: 'Point régulier sur les progrès, avec les parents pour les enfants.', en: 'Regular progress updates, with parents for children.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Cours d’anglais à domicile Abidjan dès 50\u00a0000\u00a0FCFA | VEA', en: 'English lessons at home Abidjan from 50,000 FCFA | VEA' },
+      description: {
+        fr: 'Cours d’anglais à domicile à Abidjan : un professeur d’anglais particulier vient chez vous, dans toutes les communes selon disponibilité. Devis gratuit !',
+        en: 'English lessons at home in Abidjan: a private English teacher comes to you in every district, depending on availability. Flexible hours, free quote!',
+      },
+    },
     form: 'domicile',
     extra: {
       title: { fr: 'Zones couvertes', en: 'Areas covered' },
@@ -262,6 +292,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Bilan final', en: 'Final review' }, text: { fr: 'Évaluation finale et attestations de formation.', en: 'Final assessment and training certificates.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Cabinet de formation en anglais Abidjan, entreprises | VEA', en: 'English training company in Abidjan for businesses | VEA' },
+      description: {
+        fr: 'Cabinet de formation en anglais à Abidjan pour entreprises : cours sur site au Plateau ou à Cocody, ou en ligne, avec un planning adapté. Devis gratuit !',
+        en: 'English training for companies in Abidjan: on-site courses in Plateau or Cocody, or online, with a schedule that fits your teams. Free quote today!',
+      },
+    },
     form: 'entreprise',
   },
   {
@@ -306,6 +343,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Évaluation finale', en: 'Final assessment' }, text: { fr: 'Test, présentation orale et certificat VEA.', en: 'Test, oral presentation and VEA certificate.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Cours d’anglais intensif Abidjan en 4 à 6 semaines | VEA', en: 'Intensive English course Abidjan in 4 to 6 weeks | VEA' },
+      description: {
+        fr: 'Cours d’anglais intensif à Abidjan : bootcamp de 4 à 6 semaines, 4 à 5 séances par semaine, à Cocody ou en ligne, avec évaluation finale. Inscrivez-vous !',
+        en: 'Intensive English course in Abidjan: a 4 to 6 week bootcamp with 4 to 5 classes a week, in Cocody or online, with a final assessment. Enrol today!',
+      },
+    },
     form: 'inscription',
   },
   {
@@ -353,6 +397,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Retours aux parents', en: 'Feedback for parents' }, text: { fr: 'Bilan régulier et conseils pour pratiquer à la maison.', en: 'Regular reports and tips to practise at home.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Cours d’anglais pour enfants Abidjan, Cocody | VEA', en: 'English classes for kids in Abidjan (Cocody) | VEA' },
+      description: {
+        fr: 'Cours d’anglais pour enfants à Abidjan : méthode ludique, le mercredi, le samedi ou à domicile, avec soutien scolaire. Test gratuit, inscrivez-vous !',
+        en: 'English classes for kids in Abidjan: a fun method, on Wednesdays, Saturdays or at home, with school support. Free level test, enrol your child today!',
+      },
+    },
     form: 'inscription',
   },
   {
@@ -398,6 +449,13 @@ export const formations: Formation[] = [
       { title: { fr: 'Suivi', en: 'Follow-up' }, text: { fr: 'Évaluations régulières et certificat de fin de formation.', en: 'Regular assessments and an end-of-course certificate.' } },
     ],
     price: fromPrice,
+    meta: {
+      title: { fr: 'Cours d’anglais en ligne Côte d’Ivoire, à distance | VEA', en: 'Online English courses Ivory Coast, distance classes | VEA' },
+      description: {
+        fr: 'Cours d’anglais en ligne en Côte d’Ivoire et à distance depuis Abidjan : cours en direct, horaires flexibles, dès 50\u00a0000\u00a0FCFA. Inscrivez-vous !',
+        en: 'Online English courses in Ivory Coast and distance classes from Abidjan: live lessons on Zoom or Meet, flexible hours, from 50,000 FCFA. Enrol today!',
+      },
+    },
     form: 'inscription',
   },
 ];

@@ -9,6 +9,8 @@ export type Post = {
   category: Txt;
   title: Txt;
   description: Txt;
+  // Titre (50 à 60 caractères) et description (140 à 155 caractères) pour Google.
+  meta: { title: Txt; description: Txt };
   body: { fr: Section[]; en: Section[] };
 };
 
@@ -19,6 +21,13 @@ export const posts: Post[] = [
     date: '2026-11-24',
     category: { fr: 'Conseils', en: 'Tips' },
     title: { fr: '10 astuces pour progresser en anglais plus vite', en: '10 tips to improve your English faster' },
+    meta: {
+      title: { fr: '10 astuces pour apprendre l’anglais vite à Abidjan | VEA', en: '10 tips to learn and improve your English in Abidjan | VEA' },
+      description: {
+        fr: '10 astuces simples pour apprendre l’anglais plus vite à Abidjan : parler chaque jour, écouter, réviser. Testez votre niveau d’anglais gratuitement !',
+        en: '10 simple tips to learn English faster in Abidjan: speak every day, listen, review. Read our advice and take our free English level test today!',
+      },
+    },
     description: {
       fr: 'Des habitudes simples, à appliquer dès aujourd’hui à Abidjan ou ailleurs, pour progresser en anglais sans y passer des heures.',
       en: 'Simple habits you can start today, in Abidjan or anywhere, to improve your English without spending hours on it.',
@@ -60,6 +69,13 @@ export const posts: Post[] = [
     date: '2026-11-03',
     category: { fr: 'Vocabulaire', en: 'Vocabulary' },
     title: { fr: '25 expressions anglaises indispensables au bureau', en: '25 essential English phrases for the office' },
+    meta: {
+      title: { fr: '25 expressions anglaises pour le bureau à Abidjan | VEA', en: '25 English phrases for the office in Abidjan | VEA' },
+      description: {
+        fr: '25 expressions anglaises indispensables au bureau pour vos e-mails, réunions et appels à Abidjan. Apprenez-les avec nos cours d’anglais professionnel !',
+        en: '25 essential English phrases for the office, for your emails, meetings and calls in Abidjan. Learn them, then join our Business English classes today!',
+      },
+    },
     description: {
       fr: 'Saluer, demander de l’aide, proposer une réunion, relancer un dossier : les expressions anglaises les plus utiles au travail, avec leur traduction.',
       en: 'Greeting, asking for help, suggesting a meeting, following up: the most useful English phrases at work, with examples.',
@@ -91,6 +107,13 @@ export const posts: Post[] = [
     date: '2026-10-06',
     category: { fr: 'Anglais au travail', en: 'English at work' },
     title: { fr: 'Anglais au travail : réussir vos réunions et vos e-mails', en: 'English at work: succeed in your meetings and emails' },
+    meta: {
+      title: { fr: 'Anglais au travail à Abidjan : réunions et e-mails | VEA', en: 'English at work in Abidjan: meetings and emails | VEA' },
+      description: {
+        fr: 'Anglais au travail à Abidjan : réussissez vos réunions et vos e-mails avec nos conseils. Rejoignez nos cours d’anglais du soir et professionnel !',
+        en: 'English at work in Abidjan: succeed in your meetings and write clear emails with our tips. Then join our evening and Business English classes today!',
+      },
+    },
     description: {
       fr: 'Structure d’un e-mail professionnel, phrases clés pour les réunions et erreurs fréquentes à éviter : notre guide pratique.',
       en: 'How to structure a professional email, key phrases for meetings and common mistakes to avoid: our practical guide.',
@@ -120,6 +143,13 @@ export const posts: Post[] = [
     date: '2026-09-15',
     category: { fr: 'Examens', en: 'Exams' },
     title: { fr: 'TOEFL, IELTS ou TOEIC : quel examen d’anglais choisir ?', en: 'TOEFL, IELTS or TOEIC: which English exam should you choose?' },
+    meta: {
+      title: { fr: 'TOEFL, IELTS ou TOEIC Abidjan : quel examen choisir ? | VEA', en: 'TOEFL, IELTS or TOEIC in Abidjan: which exam to take? | VEA' },
+      description: {
+        fr: 'TOEFL, IELTS ou TOEIC à Abidjan : quel examen d’anglais choisir pour vos études, votre travail ou votre visa ? Préparez-le avec VEA, écrivez-nous !',
+        en: 'TOEFL, IELTS or TOEIC in Abidjan: which English exam should you take for study, work or a visa? Compare them, then prepare with VEA. Message us today!',
+      },
+    },
     description: {
       fr: 'Études à l’étranger, immigration ou carrière : comprendre les différences entre TOEFL, IELTS et TOEIC pour choisir le bon examen et bien s’y préparer.',
       en: 'Studying abroad, immigration or career: understand the differences between TOEFL, IELTS and TOEIC to choose the right exam and prepare well.',
