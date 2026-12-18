@@ -1,11 +1,12 @@
 /* Styles repris de l'ancien modèle du site, complétés pour les pages internes. */
-/* Polices : TeX Gyre Adventor (GUST Font License) et Roboto (SIL OFL). Licences dans public/fonts/. */
+/* Polices : TeX Gyre Adventor (GUST Font License), Roboto et Anton (SIL OFL). Licences dans public/fonts/. */
 @font-face { font-family: "Adventor"; src: url("../assets/fonts/adventor-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Adventor"; src: url("../assets/fonts/adventor-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Roboto"; src: url("../assets/fonts/roboto-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Roboto"; src: url("../assets/fonts/roboto-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Roboto"; src: url("../assets/fonts/roboto-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Roboto"; src: url("../assets/fonts/roboto-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("../assets/fonts/anton-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 /* Couleurs de l'ancien modèle. Le rouge, le bleu et le gris du texte sont un peu plus foncés pour un contraste suffisant (WCAG AA). */
 :root {
@@ -149,6 +150,21 @@ main:focus { outline: none; }
 .link-line--center { margin-top: 50px; }
 .link-line--center .link-line__rule { background: #daddde; }
 .commune-list { justify-content: center; }
+
+/* Mot « SPEAK » rempli de photos. Il grossit quand la page défile (navigateurs récents seulement). */
+.speak { padding: 80px 0 90px; overflow: clip; text-align: center; } /* clip et non hidden : hidden crée un conteneur de défilement et bloque view(). */
+.speak__word { display: flex; justify-content: center; gap: .05em; font-family: "Anton", var(--font-title); font-size: clamp(120px, 23vw, 330px); line-height: .9; text-transform: uppercase; }
+.speak__word span { background: var(--img) var(--pos) / var(--size, cover) no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.speak__tagline { max-width: 900px; margin: 26px auto 0; font-family: var(--font-body); font-weight: 300; font-size: clamp(19px, 2.3vw, 28px); line-height: 1.45; color: var(--title); }
+.speak__tagline strong { display: block; margin-top: 6px; font-family: var(--font-title); font-weight: 700; text-transform: uppercase; letter-spacing: -.3px; color: var(--red); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .speak__word { animation: speak-zoom linear both; }
+    /* Règle à part : dans la même règle, le minificateur met view() dans le raccourci animation, et le navigateur refuse la règle. */
+    .speak .speak__word { animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    @keyframes speak-zoom { from { transform: scale(.55); } to { transform: scale(1); } }
+  }
+}
 
 /* Bandeau sombre */
 .cta-band { background: linear-gradient(rgba(60, 60, 62, .86), rgba(60, 60, 62, .86)), url("../assets/img/hero-bg.jpg") center / cover fixed; color: #fff; padding: 64px 0; }

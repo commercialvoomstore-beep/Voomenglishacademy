@@ -69,4 +69,4 @@ Variables facultatives (**Settings > Secrets and variables > Actions > Variables
 ## Licences
 
 - Icônes : [Tabler Icons](https://tabler.io/icons), licence MIT (`docs/LICENCE-ICONES-TABLER.txt`).
-- Polices : Adventor (licence GUST, `public/fonts/GUST-FONT-LICENSE.txt`) et Roboto (SIL Open Font License, `public/fonts/ROBOTO-OFL.txt`), dans `src/assets/fonts`.
+- Polices : Adventor (licence GUST, `public/fonts/GUST-FONT-LICENSE.txt`), Roboto et Anton (SIL Open Font License, `public/fonts/ROBOTO-OFL.txt` et `public/fonts/ANTON-OFL.txt`), dans `src/assets/fonts`.
