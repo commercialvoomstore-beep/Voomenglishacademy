@@ -7,7 +7,7 @@ import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { formations } from '../data/formations';
 import { communes, communeHref } from '../data/communes';
-import { hero, reassurance, why, steps, faq } from '../data/home';
+import { hero, reassurance, why, steps, faq, values, valuesIntro } from '../data/home';
 import { mission } from '../data/about';
 import { organizationLd } from '../data/schema';
 import { alternatesFor, href, route, t, type Lang } from '../i18n/ui';
@@ -31,6 +31,7 @@ const featureStyle = [
   { color: 'navy', icon: 'cert-doc' },
 ];
 const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
+const valueIcons = ['handshake', 'circle-check', 'star', 'dots-circle'];
 // Mots « SPEAK ENGLISH » : chaque lettre montre une partie d'une photo (pos et size = cadrage dans la lettre).
 type Letter = { char: string; img: string; pos: string; size?: string };
 const speakWords: Letter[][] = [
@@ -141,6 +142,25 @@ const speakWords: Letter[][] = [
           <span class="link-line__rule" aria-hidden="true"></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="values" aria-labelledby="valeurs">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{valuesIntro.kicker[lang]}</p>
+        <h2 class="section-title" id="valeurs">{valuesIntro.title[lang]}</h2>
+        <p>{valuesIntro.text[lang]}</p>
+      </header>
+      <ul class="values__grid" role="list">
+        {values.map((v, i) => (
+          <li class="value">
+            <span class="value__icon"><Icon name={valueIcons[i]} /></span>
+            <h3 class="value__title">{v.title[lang]}</h3>
+            <p>{v.text[lang]}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

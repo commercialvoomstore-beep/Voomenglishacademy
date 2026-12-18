@@ -29,7 +29,7 @@ npm run preview  # aperçu du site final
 | --- | --- |
 | Numéros WhatsApp et téléphone, e-mail, adresse, horaires, réseaux sociaux | `src/config/site.ts` |
 | Formations (textes, durées, programmes, tarifs) | `src/data/formations.ts` |
-| Accueil (avantages, étapes, FAQ) | `src/data/home.ts` |
+| Accueil (avantages, valeurs, étapes, FAQ) | `src/data/home.ts` |
 | À propos (mission, valeurs, équipe, méthode) | `src/data/about.ts` |
 | Témoignages (la section apparaît dès le premier témoignage) | `src/data/testimonials.ts` |
 | Questions du test de niveau, avec le point de grammaire et l’explication de chaque question | `src/data/quiz.ts` |

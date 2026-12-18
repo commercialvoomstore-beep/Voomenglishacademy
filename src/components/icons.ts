@@ -26,6 +26,22 @@ export const icons: Record<string, { viewBox: string; body: string }> = {
     viewBox: '0 0 24 24',
     body: '<g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5L12 1 3 4.5 12 8l9-3.5v4"/><path d="M7 6.2V9a5 5 0 0 0 10 0V6.2"/><path d="M8.5 10.5h3M12.5 10.5h3"/><circle cx="10" cy="10.6" r="1.4"/><circle cx="14" cy="10.6" r="1.4"/><path d="M4 23v-1.5A5.5 5.5 0 0 1 9.5 16h5a5.5 5.5 0 0 1 5.5 5.5V23"/><path d="M10 16l2 3 2-3"/></g>',
   },
+  handshake: {
+    viewBox: '0 0 24 24',
+    body: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 8.5h3.2v8H1.8zM19 8.5h3.2v8H19z"/><path d="M5 9.5l3.6-2.4h3.1l2.1 1.6-3.1 2.6a1.4 1.4 0 0 0 1.9 2l3.2-2.6 2.2 1.7"/><path d="M5 15l3.5 3.2a1.6 1.6 0 0 0 2.3-.2M10.8 18l1 .8a1.5 1.5 0 0 0 2.1-.3M13.9 18.5l1 .5a1.4 1.4 0 0 0 1.9-.7l2.2-3"/></g>',
+  },
+  'circle-check': {
+    viewBox: '0 0 24 24',
+    body: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M7.8 12.4l3 3 5.6-6"/></g>',
+  },
+  star: {
+    viewBox: '0 0 24 24',
+    body: '<path fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4-5.7-3.1-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.9z"/>',
+  },
+  'dots-circle': {
+    viewBox: '0 0 24 24',
+    body: '<g fill="currentColor"><circle cx="12" cy="3.6" r="2.2"/><circle cx="18" cy="6" r="2"/><circle cx="20.4" cy="12" r="1.8"/><circle cx="18" cy="18" r="1.6"/><circle cx="12" cy="20.4" r="1.4"/><circle cx="6" cy="18" r="1.2"/><circle cx="3.6" cy="12" r="1"/><circle cx="6" cy="6" r=".8"/></g>',
+  },
   book: {
     viewBox: '0 0 24 24',
     body: '<g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 2v20H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M8 2v20"/><path d="M11 2v8l2-1.5 2 1.5V2"/></g>',

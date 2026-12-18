@@ -19,6 +19,47 @@ export const reassurance: Item[] = [
   { title: { fr: 'Suivi personnalisé', en: 'Personal follow-up' }, text: { fr: 'Des bilans réguliers de vos progrès.', en: 'Regular reviews of your progress.' } },
 ];
 
+export const valuesIntro: { kicker: Txt; title: Txt; text: Txt } = {
+  kicker: { fr: 'Ce qui guide chaque cours', en: 'What guides every class' },
+  title: { fr: 'Nos valeurs', en: 'Our values' },
+  text: {
+    fr: 'Quatre valeurs définissent notre façon d’enseigner et notre promesse à chaque apprenant : un apprentissage sérieux, vivant et accessible à tous.',
+    en: 'Four values shape the way we teach and our promise to every learner: serious, lively learning that is open to everyone.',
+  },
+};
+
+// Dans l'ordre des icônes de Home.astro : engagement, excellence, passion, innovation.
+export const values: Item[] = [
+  {
+    title: { fr: 'Engagement', en: 'Commitment' },
+    text: {
+      fr: 'Nous suivons chaque apprenant avec sérieux et régularité, du test de niveau jusqu’au certificat de fin de formation.',
+      en: 'We follow every learner with care and consistency, from the level test to the end-of-course certificate.',
+    },
+  },
+  {
+    title: { fr: 'Excellence', en: 'Excellence' },
+    text: {
+      fr: 'Des cours clairs et exigeants, qui allient rigueur pédagogique et méthodes modernes pour des résultats concrets.',
+      en: 'Clear, demanding classes that combine teaching rigour and modern methods for real results.',
+    },
+  },
+  {
+    title: { fr: 'Passion', en: 'Passion' },
+    text: {
+      fr: 'Nos formateurs aiment transmettre l’anglais. Leur énergie crée un cadre motivant où l’on ose parler, même au début.',
+      en: 'Our trainers love sharing English. Their energy builds a motivating space where you dare to speak, even as a beginner.',
+    },
+  },
+  {
+    title: { fr: 'Innovation', en: 'Innovation' },
+    text: {
+      fr: 'Cours en ligne, outils numériques et activités interactives rendent l’apprentissage plus vivant et plus efficace.',
+      en: 'Online classes, digital tools and interactive activities make learning livelier and more effective.',
+    },
+  },
+];
+
 export const why: Item[] = [
   {
     title: { fr: 'Une méthode orientée oral', en: 'A speaking-first method' },
