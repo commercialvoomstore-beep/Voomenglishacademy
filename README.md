@@ -7,7 +7,8 @@ En ligne : https://commercialvoomstore-beep.github.io/Voomenglishacademy/
 
 ## Pages
 
-- Accueil, formations (une page par formation), test de niveau (20 questions, A1 à C1), à propos, tarifs et inscription, blog, contact, confidentialité.
+- Accueil, formations (une page par formation), test de niveau (20 questions, A1 à C1, note sur 20), à propos, tarifs et inscription, blog, contact, confidentialité.
+- Une page « Cours d'anglais à … » pour chacune des 13 communes d'Abidjan, et une page qui les liste toutes.
 - Espace administrateur : `/admin/` (demandes enregistrées dans Supabase).
 - Bouton WhatsApp flottant sur toutes les pages, plan du site (`sitemap.xml`) et données structurées pour Google.
 
@@ -33,6 +34,7 @@ npm run preview  # aperçu du site final
 | Témoignages (la section apparaît dès le premier témoignage) | `src/data/testimonials.ts` |
 | Questions du test de niveau | `src/data/quiz.ts` |
 | Articles du blog | `src/data/blog.ts` |
+| Communes d'Abidjan (une page par commune) et leurs quartiers | `src/data/communes.ts` |
 | Textes communs (menus, boutons, formulaires) en français et en anglais | `src/i18n/ui.ts` |
 | Couleurs et mise en page | `src/styles/global.css` |
 | Photos de l'accueil, logo, image de partage | `public/images/`, `public/og-image.jpg` |
@@ -61,6 +63,7 @@ Variables facultatives (**Settings > Secrets and variables > Actions > Variables
 - Relisez les durées, fréquences, programmes et tarifs dans `src/data/formations.ts`, et les réponses de la FAQ dans `src/data/home.ts`.
 - Ajoutez les noms et photos de l'équipe (`src/data/about.ts`) et de vrais témoignages (`src/data/testimonials.ts`).
 - Faites relire la politique de confidentialité (`src/views/Privacy.astro`).
+- Vérifiez les quartiers cités pour chaque commune dans `src/data/communes.ts`.
 - Remplacez les photos `public/images/cours-*.jpg` et `src/assets/img/hero-bg.jpg` : elles viennent des captures du site de référence. Gardez les mêmes noms de fichiers.
 
 ## Licences

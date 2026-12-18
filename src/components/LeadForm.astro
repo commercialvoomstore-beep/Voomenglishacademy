@@ -1,5 +1,6 @@
 ---
 import { formations, formationByKey } from '../data/formations';
+import { communes } from '../data/communes';
 import { route, t, type Lang } from '../i18n/ui';
 import { whatsappLink } from '../config/site';
 
@@ -9,18 +10,18 @@ interface Props {
   lang: Lang;
   kind: FormKind;
   formation?: string; // clé de la formation présélectionnée
+  commune?: string; // commune présélectionnée (formulaire de cours à domicile)
   title?: string;
   intro?: string;
   id?: string;
 }
 
-const { lang, kind, formation, title, intro, id: prefix = `f-${kind}` } = Astro.props;
+const { lang, kind, formation, commune, title, intro, id: prefix = `f-${kind}` } = Astro.props;
 const tr = t(lang);
 const f = tr.form;
 const id = (name: string) => `${prefix}-${name}`;
 const type = kind === 'quick' ? 'inscription' : kind;
 
-const communes = ['Cocody', 'Bingerville', 'Plateau', 'Marcory', 'Koumassi', 'Treichville', 'Adjamé', 'Yopougon', 'Abobo', 'Port-Bouët', 'Attécoubé', 'Anyama', 'Songon'];
 const selected = formation ? formationByKey(formation)?.title.fr : undefined;
 const hasModeChoice = ['inscription', 'quick', 'entreprise', 'test_niveau'].includes(kind);
 const modeChoices = kind === 'entreprise' ? (['sur_site', 'en_ligne'] as const) : (['presentiel', 'domicile', 'en_ligne'] as const);
@@ -117,7 +118,7 @@ const twoCols = kind !== 'quick';
           <label for={id('commune')}>{f.commune}<span class="req" aria-hidden="true"> *</span></label>
           <select id={id('commune')} name="commune" required data-label={f.commune}>
             <option value="">{f.choose}</option>
-            {communes.map((c) => <option>{c}</option>)}
+            {communes.map((c) => <option selected={c.name === commune}>{c.name}</option>)}
             <option value={lang === 'fr' ? 'Autre' : 'Other'}>{lang === 'fr' ? 'Autre commune' : 'Other district'}</option>
           </select>
           <span class="error" id={id('commune-err')}></span>

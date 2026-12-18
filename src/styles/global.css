@@ -148,6 +148,7 @@ main:focus { outline: none; }
 .link-more:hover svg { transform: translateX(3px); }
 .link-line--center { margin-top: 50px; }
 .link-line--center .link-line__rule { background: #daddde; }
+.commune-list { justify-content: center; }
 
 /* Bandeau sombre */
 .cta-band { background: linear-gradient(rgba(60, 60, 62, .86), rgba(60, 60, 62, .86)), url("../assets/img/hero-bg.jpg") center / cover fixed; color: #fff; padding: 64px 0; }

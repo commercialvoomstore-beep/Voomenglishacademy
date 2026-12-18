@@ -7,6 +7,7 @@ import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { formations } from '../data/formations';
+import { communes, communeHref } from '../data/communes';
 import { hero, reassurance, why, steps, faq } from '../data/home';
 import { mission } from '../data/about';
 import { organizationLd } from '../data/schema';
@@ -203,6 +204,23 @@ const whyIcons = ['book', 'coaches', 'graduate', 'diploma'];
         <p>{fr ? 'Vous ne trouvez pas votre réponse ? Écrivez-nous sur WhatsApp.' : 'Can’t find your answer? Message us on WhatsApp.'}</p>
       </header>
       <Faq lang={lang} items={faq} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="communes-abidjan">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Domicile · En ligne · Centre à Cocody' : 'Home · Online · Cocody centre'}</p>
+        <h2 class="section-title" id="communes-abidjan">{fr ? 'Des cours dans toutes les communes d’Abidjan' : 'Classes in every district of Abidjan'}</h2>
+      </header>
+      <ul class="btn-row commune-list" role="list">
+        {communes.map((c) => <li><a class="btn btn--outline btn--sm" href={communeHref(c, lang)}>{c.name}</a></li>)}
+      </ul>
+      <div class="link-line link-line--center">
+        <span class="link-line__rule" aria-hidden="true"></span>
+        <a class="link-more" href={route('communes', lang)}>{fr ? 'Voir toutes les communes' : 'See all districts'} <Icon name="play-circle" /></a>
+        <span class="link-line__rule" aria-hidden="true"></span>
+      </div>
     </div>
   </section>
 

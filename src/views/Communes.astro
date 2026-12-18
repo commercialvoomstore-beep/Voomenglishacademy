@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { communes, communeHref, homeCommune } from '../data/communes';
+import { alternatesFor, route, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const colors = ['red', 'blue', 'yellow', 'navy'];
+---
+<Base
+  lang={lang}
+  title={fr ? 'Cours d’anglais à domicile à Abidjan | Voomenglish Academy' : 'Home English lessons in Abidjan | Voomenglish Academy'}
+  description={fr
+    ? 'Cours d’anglais à domicile et en ligne dans toutes les communes d’Abidjan : Cocody, Yopougon, Abobo, Marcory… Test de niveau gratuit, écrivez-nous !'
+    : 'Home and online English lessons in every district of Abidjan: Cocody, Yopougon, Abobo, Marcory, Plateau and more. Free level test, message us today!'}
+  alternates={alternatesFor('communes')}
+  current="courses"
+>
+  <PageHero
+    lang={lang}
+    title={fr ? 'Cours d’anglais dans toutes les communes d’Abidjan' : 'English lessons in every district of Abidjan'}
+    lead={fr ? 'Notre centre est à Cocody. Nos formateurs viennent aussi chez vous dans les communes d’Abidjan, selon leurs disponibilités, et nos cours en ligne sont accessibles partout.' : 'Our centre is in Cocody. Our trainers also come to your home across Abidjan, depending on their availability, and our online classes are available everywhere.'}
+    crumbs={[{ label: fr ? 'Communes d’Abidjan' : 'Abidjan districts' }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--red" href={route('test', lang)}>{tr.cta.freeTest}</a>
+      <a class="btn btn--wa" href={whatsappLink(tr.whatsappHello)} target="_blank" rel="noopener">{tr.cta.whatsapp}</a>
+    </div>
+  </PageHero>
+
+  <section class="programs" aria-labelledby="communes">
+    <div class="container">
+      <h2 class="sr-only" id="communes">{fr ? 'Choisissez votre commune' : 'Choose your district'}</h2>
+      <div class="programs__grid">
+        {communes.map((c, i) => (
+          <article class={`program program--${colors[i % colors.length]}`}>
+            <h3 class="program__title"><a href={communeHref(c, lang)}>{c.name}</a></h3>
+            <p>{c.quartiers.join(', ')}…</p>
+            <p class="program__meta">{c.slug === homeCommune ? (fr ? 'Centre · Domicile · En ligne' : 'Centre · Home · Online') : (fr ? 'Domicile · En ligne' : 'Home · Online')}</p>
+            <span class="link-more" aria-hidden="true">{tr.cta.learnMore} <Icon name="play-circle" /></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal
+    lang={lang}
+    title={fr ? 'Votre commune n’est pas dans la liste ?' : 'Your district is not on the list?'}
+    text={fr ? 'Écrivez-nous : nous cherchons un formateur près de chez vous, ou nous vous proposons des cours en ligne.' : 'Message us: we will look for a trainer near you, or suggest online classes.'}
+  />
+</Base>

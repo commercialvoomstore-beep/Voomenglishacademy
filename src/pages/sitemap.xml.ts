@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { routes, route, type RouteKey } from '../i18n/ui';
 import { formations, courseHref } from '../data/formations';
 import { posts, postHref } from '../data/blog';
+import { communes, communeHref } from '../data/communes';
 
 // Plan du site pour les moteurs de recherche, avec les versions FR et EN de chaque page.
 export const GET: APIRoute = ({ site }) => {
@@ -10,6 +11,7 @@ export const GET: APIRoute = ({ site }) => {
     ...(Object.keys(routes) as RouteKey[]).map((key) => ({ fr: route(key, 'fr'), en: route(key, 'en') })),
     ...formations.map((f) => ({ fr: courseHref(f, 'fr'), en: courseHref(f, 'en') })),
     ...posts.map((p) => ({ fr: postHref(p, 'fr'), en: postHref(p, 'en'), lastmod: p.date })),
+    ...communes.map((c) => ({ fr: communeHref(c, 'fr'), en: communeHref(c, 'en') })),
   ];
   const urls = pairs.flatMap((pair) =>
     (['fr', 'en'] as const).map(

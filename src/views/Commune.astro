@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FormationCard from '../components/FormationCard.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { formations } from '../data/formations';
+import { communes, communeHref, homeCommune, type Commune } from '../data/communes';
+import { route, t, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config/site';
+
+interface Props { lang: Lang; commune: Commune }
+const { lang, commune: c } = Astro.props;
+const tr = t(lang);
+const fr = lang === 'fr';
+const isHome = c.slug === homeCommune;
+const at = fr ? `${c.prep} ${c.name}` : `in ${c.name}`;
+const places = c.quartiers.join(', ');
+const hub = fr ? 'Communes d’Abidjan' : 'Abidjan districts';
+
+// Titre de 50 à 60 caractères et description de 140 à 155 caractères pour Google.
+const enTitle = `English lessons in ${c.name}, Abidjan | Voomenglish Academy`;
+const title = fr ? `Cours d’anglais ${at}, Abidjan | Voomenglish Academy` : enTitle.length <= 60 ? enTitle : `English lessons in ${c.name} | Voomenglish Academy`;
+// La description garde la version la plus longue qui tient dans 155 caractères (nombre de quartiers, phrase en plus).
+const centre = fr ? (isHome ? 'dans notre centre' : 'au centre de Cocody') : (isHome ? 'at our centre' : 'at our Cocody centre');
+const extras = fr ? ['', ' Enfants et adultes.'] : ['', ' Kids and adults.'];
+const description = c.quartiers
+  .flatMap((_, k) => extras.map((extra) => {
+    const q = c.quartiers.slice(0, k + 1).join(', ');
+    return fr
+      ? `Cours d’anglais ${at} : à domicile (${q}…), en ligne ou ${centre}.${extra} Test de niveau gratuit, écrivez-nous !`
+      : `English lessons in ${c.name}, Abidjan: at home (${q}…), online or ${centre}.${extra} Free level test, message us now!`;
+  }))
+  .filter((d) => d.length <= 155)
+  .sort((a, b) => b.length - a.length)[0];
+
+const modes = [
+  {
+    color: 'red',
+    title: fr ? 'Cours à domicile' : 'Home lessons',
+    text: isHome
+      ? (fr ? `Un formateur vient chez vous, dans tous les quartiers de Cocody : ${places}…` : `A trainer comes to your home, in every part of Cocody: ${places}…`)
+      : (fr ? `Un formateur vient chez vous ${at} (${places}…), selon les disponibilités de nos formateurs dans votre secteur.` : `A trainer comes to your home in ${c.name} (${places}…), depending on trainer availability in your area.`),
+  },
+  {
+    color: 'blue',
+    title: fr ? 'Cours en ligne' : 'Online classes',
+    text: fr ? `En visioconférence, depuis ${c.name} ou ailleurs, aux horaires qui vous conviennent.` : `By video call, from ${c.name} or anywhere else, at times that suit you.`,
+  },
+  {
+    color: 'navy',
+    title: fr ? 'Cours en centre, à Cocody' : 'Classes at our Cocody centre',
+    text: isHome
+      ? (fr ? 'Dans notre centre de Cocody, en petits groupes ou en cours individuels.' : 'At our centre in Cocody, in small groups or one-to-one.')
+      : (fr ? 'Dans notre centre de Cocody, en petits groupes ou en cours individuels, si vous pouvez vous déplacer.' : 'At our centre in Cocody, in small groups or one-to-one, if you can travel there.'),
+  },
+];
+const waText = fr ? `Bonjour VEA, j’habite ${at} et je souhaite des cours d’anglais.` : `Hello VEA, I live in ${c.name} and I would like English lessons.`;
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: fr ? `Cours d’anglais ${at}` : `English lessons in ${c.name}`,
+  serviceType: fr ? 'Cours d’anglais' : 'English lessons',
+  url: new URL(communeHref(c, lang), Astro.site).href,
+  areaServed: { '@type': 'Place', name: `${c.name}, Abidjan, Côte d’Ivoire` },
+  provider: { '@type': 'EducationalOrganization', name: 'Voomenglish Academy', url: new URL(route('home', lang), Astro.site).href },
+};
+---
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={{ fr: communeHref(c, 'fr'), en: communeHref(c, 'en') }}
+  current="courses"
+  jsonLd={[serviceLd]}
+>
+  <PageHero
+    lang={lang}
+    title={fr ? `Cours d’anglais ${at}` : `English lessons in ${c.name}`}
+    lead={isHome
+      ? (fr ? 'Notre centre est à Cocody. Nous y donnons des cours en présentiel, et nos formateurs viennent aussi chez vous, partout dans la commune. Enfants, étudiants, adultes et entreprises.' : 'Our centre is in Cocody. We teach classes there, and our trainers also come to your home anywhere in the district. Children, students, adults and companies.')
+      : (fr ? `Vous habitez ${at} ? Apprenez l’anglais à domicile, en ligne ou dans notre centre de Cocody. Enfants, étudiants, adultes et entreprises.` : `Do you live in ${c.name}? Learn English at home, online or at our Cocody centre. Children, students, adults and companies.`)}
+    crumbs={[{ label: hub, href: route('communes', lang) }, { label: c.name }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--red" href="#inscription">{tr.cta.requestHome}</a>
+      <a class="btn btn--wa" href={whatsappLink(waText)} target="_blank" rel="noopener">{tr.cta.whatsapp}</a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="formules">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Trois façons d’apprendre' : 'Three ways to learn'}</p>
+        <h2 class="section-title" id="formules">{fr ? `Apprendre l’anglais ${at}` : `Learn English in ${c.name}`}</h2>
+      </header>
+      <div class="programs__grid programs__grid--3">
+        {modes.map((m) => (
+          <article class={`program program--${m.color}`}>
+            <h3 class="program__title">{m.title}</h3>
+            <p>{m.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="programs" aria-labelledby="formations-commune">
+    <div class="container">
+      <header class="section-head">
+        <p class="kicker">{fr ? 'Test de niveau gratuit pour commencer' : 'A free level test to start'}</p>
+        <h2 class="section-title" id="formations-commune">{fr ? `Nos formations ${at}` : `Our courses in ${c.name}`}</h2>
+      </header>
+      <div class="programs__grid">
+        {formations.map((f) => <FormationCard lang={lang} formation={f} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light" id="inscription" aria-labelledby="f-domicile-title">
+    <div class="container form-wrap">
+      <LeadForm
+        lang={lang}
+        kind="domicile"
+        commune={c.name}
+        title={fr ? `Demandez vos cours d’anglais ${at}` : `Request English lessons in ${c.name}`}
+        intro={fr ? 'Indiquez votre adresse et vos créneaux : nous vous proposons un formateur près de chez vous, ou des cours en ligne.' : 'Give us your address and time slots: we will suggest a trainer near you, or online classes.'}
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="autres-communes">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-title" id="autres-communes">{fr ? 'Nous intervenons aussi à' : 'We also teach in'}</h2>
+      </header>
+      <ul class="btn-row commune-list" role="list">
+        {communes.filter((o) => o.slug !== c.slug).map((o) => <li><a class="btn btn--outline btn--sm" href={communeHref(o, lang)}>{o.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -14,6 +14,7 @@ export const routes = {
   blog: { fr: 'blog/', en: 'en/blog/' },
   contact: { fr: 'contact/', en: 'en/contact/' },
   privacy: { fr: 'confidentialite/', en: 'en/privacy/' },
+  communes: { fr: 'cours-anglais-abidjan/', en: 'en/english-courses-abidjan/' },
 } as const;
 export type RouteKey = keyof typeof routes;
 
